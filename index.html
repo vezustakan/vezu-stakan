@@ -3,901 +3,1088 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>везу стакан — Telegram Mini App</title>
+  <title>везу стакан — B2B подписка на стаканчики</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    /* Основные цветовые токены светлой темы и контрастных состояний */
-    :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --surface-2: #f1f3f5;
-      --border: rgba(17, 24, 39, 0.1);
-      --text: #111827;
-      --muted: #5f6775;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: rgba(217, 119, 6, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --radius: 16px;
-      --radius-sm: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    /* Плавные переходы и системная адаптация */
     body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
     }
 
-    /* Мобильный контейнер приложения с местом под фиксированную нижнюю навигацию */
-    .app {
-      width: 100%;
-      max-width: 460px;
-      min-height: 100vh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 86px;
+    /* Кастомный скроллбар для чистого вида */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(248, 249, 250, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 12px;
+    /* Анимация пульсации для SOS */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
     }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-name {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .sub-caption {
-      margin-top: 6px;
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-
-    .content {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .size-row {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .size-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .size-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .size-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .size-price {
-      font-size: 12.5px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .metric-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .metric-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .btn-step {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-step:active {
-      transform: scale(0.95);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .metric-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: center;
-      flex: 1;
-    }
-
-    .months-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-    }
-
-    .month-btn {
-      padding: 10px 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .month-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      font-size: 13.5px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .summary-line:last-of-type {
-      border-bottom: none;
-    }
-
-    .summary-total {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .total-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .warn-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      line-height: 1.35;
-    }
-
-    .warn-danger {
-      background: var(--danger-soft);
-      color: #b91c1c;
-      border: 1px solid rgba(220, 38, 38, 0.25);
-    }
-
-    .warn-ok {
-      background: var(--success-soft);
-      color: #047857;
-      border: 1px solid rgba(5, 150, 105, 0.25);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .btn-sos {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: var(--danger);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      letter-spacing: 0.01em;
-    }
-
-    .btn-sos:active {
-      transform: scale(0.98);
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .field textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
-
-    .toast {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--success-soft);
-      border: 1px solid rgba(5, 150, 105, 0.3);
-      color: #065f46;
-      font-size: 13px;
-      line-height: 1.4;
-      display: none;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    .nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 460px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 10px;
-      z-index: 30;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 4px 2px;
-      border-radius: 10px;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .nav-icon {
-      font-size: 16px;
-      line-height: 1;
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .pill-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--success-soft);
-      color: #047857;
+    .sos-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 1rem;
+      background: rgba(239, 68, 68, 0.35);
+      animation: pulse-ring 2.2s infinite;
+      z-index: 0;
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand-row">
-        <div class="brand-name">
-          <span>везу стакан</span>
-          <span class="badge">B2B подписка</span>
+<body class="bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Верхняя шапка приложения -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- Логотип-иконка стаканчика -->
+        <div class="w-9 h-9 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-zinc-950 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M6 8h11l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/>
+            <path d="M5 5h13"/>
+          </svg>
         </div>
-        <span id="tgUserBadge" style="font-size: 12px; color: var(--muted);">кофейня</span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base tracking-tight leading-none">везу стакан</h1>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">B2B</span>
+          </div>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Двухслойные • Доставка по ПН</p>
+        </div>
       </div>
-      <div class="sub-caption">
-        Привозим каждый понедельник • Не занимаем ваш склад • SOS за 60 мин
+
+      <!-- Переключатель темы (для браузера и ручной проверки) -->
+      <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Сменить тему" class="p-2 rounded-xl bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition">
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Основной контент (вкладки) -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-28 space-y-4">
+
+    <!-- ==================== ВКЛАДКА 1: КАЛЬКУЛЯТОР ПОДПИСКИ ==================== -->
+    <section id="tab-calc" class="space-y-4">
+      
+      <!-- Переключатель режима: Регулярная подписка / Пробный пакет 500 шт. -->
+      <div class="bg-stone-200/70 dark:bg-zinc-900 p-1 rounded-2xl grid grid-cols-2 gap-1 border border-stone-200 dark:border-zinc-800">
+        <button id="modeSubBtn" onclick="setOrderMode('subscription')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-sm">
+          Подписка (от 1 000 шт.)
+        </button>
+        <button id="modeTrialBtn" onclick="setOrderMode('trial')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white flex items-center justify-center gap-1.5">
+          <span>Пробный 500 шт.</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">1 раз</span>
+        </button>
       </div>
-    </header>
 
-    <main class="content">
-      <!-- ЭКРАН 1: КОНФИГУРАТОР ПОДПИСКИ -->
-      <section id="screen-config" class="screen active">
-        <div class="card">
-          <div class="card-title">
-            <span>Объёмы стаканчиков</span>
-            <span style="font-size: 12px; color: var(--muted);">шаг в мес: 250 шт.</span>
+      <!-- Плашка текущего тарифа и прогресс-бар до следующего -->
+      <div id="tierCard" class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-stone-500 dark:text-zinc-400">Активный тариф:</span>
+              <span id="tierBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                Старт
+              </span>
+            </div>
+            <p id="tierSubtitle" class="text-xs text-stone-500 dark:text-zinc-400 mt-1">
+              1 000 – 2 499 шт./мес. • Доставка по понедельникам
+            </p>
           </div>
-          <div class="card-desc">
-            Укажите количество в месяц (минимум 1 000 шт. суммарно) или скорректируйте поставку в неделю — расчёт пересчитается автоматически.
+          <div class="text-right">
+            <span class="text-[11px] text-stone-400 dark:text-zinc-500 block">Всего в заказе</span>
+            <span id="totalQtyDisplay" class="text-lg font-extrabold text-stone-900 dark:text-white">1 500 шт.</span>
           </div>
-          <div id="sizesContainer"></div>
-
-          <div id="minCheckBox" class="warn-box warn-ok"></div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Срок подписки</div>
-          <div class="card-desc">Без скидок за длительность — фиксированная цена за стакан.</div>
-          <div class="months-grid" id="monthsGrid"></div>
+        <!-- Прогресс до следующего тарифа -->
+        <div id="tierProgressWrapper" class="space-y-1.5 pt-1">
+          <div class="flex justify-between text-[11px] font-medium">
+            <span id="tierNextHint" class="text-stone-600 dark:text-zinc-300">Добавьте ещё 1 000 шт. до тарифа «Стандарт»</span>
+            <span id="tierProgressPct" class="text-amber-600 dark:text-amber-400 font-semibold">60%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div id="tierProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 60%"></div>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Итоговый расчёт</div>
-          <div class="summary-line">
-            <span>Поставка в понедельник:</span>
-            <strong id="sumWeekly">0 шт.</strong>
-          </div>
-          <div class="summary-line">
-            <span>Разбивка в неделю:</span>
-            <span id="sumWeeklyBreakdown" style="color: var(--muted); font-size: 12.5px;">—</span>
-          </div>
-          <div class="summary-line">
-            <span>Всего за период:</span>
-            <strong id="sumTotalQty">0 шт.</strong>
-          </div>
-          <div class="summary-total">
-            <span style="font-weight: 600;">К оплате по заявке:</span>
-            <span class="total-price" id="sumTotalPrice">0 ₽</span>
-          </div>
+        <!-- Предупреждение о минимуме или пробном пакете -->
+        <div id="modeNotice" class="hidden rounded-xl p-2.5 text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200/70 dark:border-amber-800/50">
+        </div>
+      </div>
 
-          <button id="openLeadBtn" class="btn-primary">Оставить заявку</button>
+      <!-- Карточки выбора объёмов (250 мл, 300 мл, 400 мл) -->
+      <div class="space-y-3" id="cupsContainer">
+        <!-- Генерируется через JS -->
+      </div>
+
+      <!-- Быстрые пресеты для подписки -->
+      <div id="presetsBlock" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <span class="text-xs text-stone-500 dark:text-zinc-400 shrink-0">Пресеты:</span>
+        <button onclick="applyPreset(800, 700, 500)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+          Старт · 2 000 шт.
+        </button>
+        <button onclick="applyPreset(1400, 1200, 900)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+          Стандарт · 3 500 шт.
+        </button>
+        <button onclick="applyPreset(2200, 1900, 1400)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+          Поток · 5 500 шт.
+        </button>
+      </div>
+
+      <!-- Итоговая сводка и график поставок -->
+      <div class="rounded-2xl p-4 bg-stone-900 dark:bg-zinc-900 text-white border border-stone-800 shadow-md space-y-3.5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <span id="summaryPeriodLabel" class="text-xs text-stone-400 block">Итого за месяц (ровная цена)</span>
+            <span id="totalPriceDisplay" class="text-2xl font-extrabold tracking-tight text-white">11 250 ₽</span>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-stone-400 block">Средняя цена</span>
+            <span id="avgPriceDisplay" class="text-sm font-bold text-amber-400">7,50 ₽ / шт.</span>
+          </div>
         </div>
 
-        <div id="leadFormCard" class="card" style="display: none;">
-          <div class="card-title">Оформление заявки</div>
-          <div class="card-desc">Заполните контакты — проверим маршрут по понедельникам и выставим счёт.</div>
-          <div class="field">
-            <label>Имя и название кофейни</label>
-            <input id="leadName" type="text" placeholder="Например: Алексей, кофейня «Угол»" />
-          </div>
-          <div class="field">
-            <label>Телефон или @username в Telegram</label>
-            <input id="leadContact" type="text" placeholder="+7 999 000-00-00 или @username" />
-          </div>
-          <div class="field">
-            <label>Адрес кофейни</label>
-            <input id="leadAddress" type="text" placeholder="Москва, ул. Покровка, 14" />
-          </div>
-          <button id="submitLeadBtn" class="btn-primary">Отправить заявку</button>
-          <div id="leadToast" class="toast"></div>
-        </div>
-      </section>
-
-      <!-- ЭКРАН 2: АКТИВНАЯ ПОДПИСКА И SOS -->
-      <section id="screen-sub" class="screen">
-        <div class="card">
-          <div class="card-title">
-            <span>Активная подписка</span>
-            <span class="pill-status">● Активна</span>
-          </div>
-          <div class="card-desc" style="margin-bottom: 8px;">
-            Действует до: <strong id="subUntilDate" style="color: var(--text);">28 февраля 2027</strong>
-          </div>
-          <div class="summary-line">
-            <span>Ближайшая доставка:</span>
-            <strong id="nextMondayLabel">Понедельник, 30 ноября</strong>
-          </div>
-          <div class="summary-line">
-            <span>Привезём в понедельник:</span>
-            <strong id="subWeeklyQty">500 шт.</strong>
-          </div>
-          <div class="summary-line">
-            <span>По объёмам:</span>
-            <span id="subBreakdown" style="color: var(--muted); font-size: 12.5px;">250 мл: 250 шт. • 350 мл: 250 шт.</span>
-          </div>
-
-          <button class="btn-secondary" onclick="switchScreen('modify')">Изменить подписку</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title" style="color: #b91c1c;">Экстренный довоз SOS</div>
-          <div class="card-desc">
-            Заканчиваются стаканы прямо сейчас? Привезём экстренный пакет <strong>150 стаканов</strong> в течение 60 минут в пределах зоны доставки.
-          </div>
-          <button id="sosBtn" class="btn-sos">SOS: привезти 150 стаканов за 60 мин</button>
-          <div id="sosToast" class="toast"></div>
-        </div>
-      </section>
-
-      <!-- ЭКРАН 3: ИЗМЕНЕНИЕ ПОДПИСКИ -->
-      <section id="screen-modify" class="screen">
-        <div class="card">
-          <div class="card-title">Увеличить еженедельный объём</div>
-          <div class="card-desc">
-            Добавьте стаканов к текущей понедельничной поставке — рассчитаем доплату за оставшиеся недели до конца цикла.
-          </div>
-
-          <div class="field">
-            <label>Добавить к неделе (шт., шаг 50)</label>
-            <div class="stepper">
-              <button class="btn-step" onclick="changeExtraWeekly(-50)">−</button>
-              <div class="metric-val" id="extraWeeklyVal">+100 шт./нед</div>
-              <button class="btn-step" onclick="changeExtraWeekly(50)">+</button>
+        <!-- Логистика: по понедельникам -->
+        <div id="weeklyScheduleBox" class="bg-white/5 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">Поставка каждый понедельник</p>
+              <p id="weeklyBreakdownText" class="text-[11px] text-stone-300 mt-0.5">~375 шт./нед. • Запас хранится на нашем складе</p>
             </div>
           </div>
-
-          <div class="field">
-            <label>Оставшихся понедельников до конца периода</label>
-            <div class="stepper">
-              <button class="btn-step" onclick="changeWeeksLeft(-1)">−</button>
-              <div class="metric-val" id="weeksLeftVal">4 нед.</div>
-              <button class="btn-step" onclick="changeWeeksLeft(1)">+</button>
-            </div>
-          </div>
-
-          <div class="summary-total">
-            <span>Доплата за апгрейд:</span>
-            <span class="total-price" id="upgradePrice">3 300 ₽</span>
-          </div>
-
-          <button id="applyUpgradeBtn" class="btn-primary">Подтвердить доплату</button>
-          <div id="upgradeToast" class="toast"></div>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">0 ₽ доставка</span>
         </div>
-      </section>
 
-      <!-- ЭКРАН 4: ПРОФИЛЬ КОФЕЙНИ -->
-      <section id="screen-profile" class="screen">
-        <div class="card">
-          <div class="card-title">Профиль кофейни</div>
-          <div class="card-desc">
-            Данные заполняются и обновляются владельцем кофейни: адрес, комментарий для доставки и реквизиты для закрывающих документов.
-          </div>
+        <!-- Кнопка оформления заявки -->
+        <button id="openCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+          <span>Оформить подписку</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-          <div class="field">
-            <label>Название кофейни</label>
-            <input id="profName" type="text" value="Кофейня «Угол»" />
+    <!-- ==================== ВКЛАДКА 2: МОЯ ПОСТАВКА И КНОПКА SOS ==================== -->
+    <section id="tab-sos" class="hidden space-y-4">
+      
+      <!-- Статус текущей подписки кофейни -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 dark:text-zinc-500">Текущий статус</span>
+            <h2 id="activeSubTitle" class="text-base font-bold text-stone-900 dark:text-white mt-0.5">Тариф «Старт» • 1 500 шт./мес.</h2>
           </div>
-          <div class="field">
-            <label>Адрес доставки</label>
-            <input id="profAddress" type="text" value="Москва, ул. Покровка, 14" />
-          </div>
-          <div class="field">
-            <label>Комментарий для доставки</label>
-            <textarea id="profComment">Вход со двора, позвонить бариста за 10 минут, стаканы ставить у стойки.</textarea>
-          </div>
-          <div class="field">
-            <label>Контактный телефон</label>
-            <input id="profPhone" type="text" value="+7 (999) 123-45-67" />
-          </div>
-          <div class="field">
-            <label>Реквизиты (ИНН / ИП / ООО для чеков и актов)</label>
-            <input id="profRequisites" type="text" value="ИНН 770123456789, ИП / ООО" />
-          </div>
-
-          <button id="saveProfileBtn" class="btn-primary">Сохранить профиль</button>
-          <div id="profileToast" class="toast"></div>
+          <span id="sosEligibilityBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+            SOS активен
+          </span>
         </div>
-      </section>
-    </main>
 
-    <!-- Нижняя навигация на 4 экрана -->
-    <nav class="nav">
-      <button class="nav-btn active" data-target="config" onclick="switchScreen('config')">
-        <span class="nav-icon">🧮</span>
-        <span>Собрать</span>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-100 dark:border-zinc-800">
+            <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">Плановая поставка</span>
+            <span class="text-sm font-bold text-stone-900 dark:text-white mt-0.5 block">Каждый понедельник</span>
+            <span id="sosWeeklyNorm" class="text-[11px] text-stone-500 dark:text-zinc-400">~375 стаканов / нед.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-100 dark:border-zinc-800">
+            <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">Довоз по SOS</span>
+            <span class="text-sm font-bold text-red-600 dark:text-red-400 mt-0.5 block">На следующий день</span>
+            <span class="text-[11px] text-stone-500 dark:text-zinc-400">Партия до понедельника</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Главный блок кнопки SOS -->
+      <div class="rounded-2xl p-5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-stone-900 dark:text-white">Заканчиваются стаканы до понедельника?</h3>
+            <p class="text-xs text-stone-600 dark:text-zinc-300 mt-1 leading-relaxed">
+              Нажмите кнопку <b>SOS</b> — мы соберём спасительную партию стаканчиков, чтобы вам хватило до конца недели, и <b>привезём её уже завтра (на следующий день)</b> по цене вашего тарифа.
+            </p>
+          </div>
+        </div>
+
+        <!-- Подсказка о блокировке на пробном тарифе -->
+        <div id="sosTrialLockAlert" class="hidden rounded-xl p-3 bg-stone-100 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-stone-500 dark:text-zinc-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <div class="text-xs text-stone-600 dark:text-zinc-300">
+            <span class="font-bold text-stone-900 dark:text-white block">Кнопка SOS недоступна на «Пробном пакете»</span>
+            Экстренный довоз на следующий день до конца недели включается при переходе на любую регулярную подписку («Старт», «Стандарт» или «Поток»).
+          </div>
+        </div>
+
+        <!-- Сама кнопка SOS -->
+        <div class="relative">
+          <button id="sosMainBtn" onclick="openSosModal()" class="relative z-10 w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25">
+            <span class="px-2 py-0.5 rounded bg-white text-red-600 text-xs font-black tracking-wide">SOS</span>
+            <span>Довезти стаканы завтра до конца недели</span>
+          </button>
+        </div>
+
+        <!-- Переключатель для теста в превью (если пользователь хочет проверить вид при Пробном vs Подписке) -->
+        <div class="pt-2 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between text-[11px] text-stone-400 dark:text-zinc-500">
+          <span>Режим в калькуляторе: <b id="sosCurrentModeLabel" class="text-stone-600 dark:text-zinc-300">Подписка</b></span>
+          <button onclick="switchTab('calc')" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline">
+            Изменить объём →
+          </button>
+        </div>
+      </div>
+
+      <!-- Лог отправленных SOS-запросов в текущей сессии -->
+      <div id="sosHistoryBlock" class="hidden rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400">Заявки на довоз (SOS)</h4>
+        <div id="sosHistoryList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: ТАРИФЫ И УСЛОВИЯ ==================== -->
+    <section id="tab-info" class="hidden space-y-4">
+      
+      <!-- Полная таблица цен -->
+      <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+        <div class="p-4 border-b border-stone-100 dark:border-zinc-800">
+          <h2 class="text-base font-extrabold text-stone-900 dark:text-white">Тарифная сетка «везу стакан»</h2>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Цена за 1 двухслойный стакан • Без скидок за срок, честная цена сразу</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-stone-50 dark:bg-zinc-800/80 text-stone-500 dark:text-zinc-400 border-b border-stone-200 dark:border-zinc-800">
+                <th class="py-2.5 px-3 font-semibold">Тариф / Объём</th>
+                <th class="py-2.5 px-2.5 font-semibold text-right">250 мл</th>
+                <th class="py-2.5 px-2.5 font-semibold text-right">300 мл</th>
+                <th class="py-2.5 px-3 font-semibold text-right">400 мл</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-zinc-800">
+              <tr>
+                <td class="py-3 px-3">
+                  <span class="font-bold text-stone-900 dark:text-white block">Пробный (1 раз)</span>
+                  <span class="text-[11px] text-stone-400">ровно 500 шт. • без SOS</span>
+                </td>
+                <td class="py-3 px-2.5 text-right font-semibold">6,20 ₽</td>
+                <td class="py-3 px-2.5 text-right font-semibold">8,00 ₽</td>
+                <td class="py-3 px-3 text-right font-semibold">8,70 ₽</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3">
+                  <span class="font-bold text-emerald-700 dark:text-emerald-400 block">Старт</span>
+                  <span class="text-[11px] text-stone-400">1 000 – 2 500 шт./мес.</span>
+                </td>
+                <td class="py-3 px-2.5 text-right font-bold">6,20 ₽</td>
+                <td class="py-3 px-2.5 text-right font-bold">8,00 ₽</td>
+                <td class="py-3 px-3 text-right font-bold">8,70 ₽</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3">
+                  <span class="font-bold text-amber-600 dark:text-amber-400 block">Стандарт</span>
+                  <span class="text-[11px] text-stone-400">2 500 – 4 500 шт./мес.</span>
+                </td>
+                <td class="py-3 px-2.5 text-right font-bold">5,85 ₽</td>
+                <td class="py-3 px-2.5 text-right font-bold">7,60 ₽</td>
+                <td class="py-3 px-3 text-right font-bold">8,30 ₽</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3">
+                  <span class="font-bold text-purple-600 dark:text-purple-400 block">Поток</span>
+                  <span class="text-[11px] text-stone-400">от 4 500 шт./мес.</span>
+                </td>
+                <td class="py-3 px-2.5 text-right font-bold">5,50 ₽</td>
+                <td class="py-3 px-2.5 text-right font-bold">7,20 ₽</td>
+                <td class="py-3 px-3 text-right font-bold">7,90 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Как работает сервис -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-3 text-xs">
+        <h3 class="text-sm font-extrabold text-stone-900 dark:text-white">Как устроена подписка</h3>
+        
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <p class="font-bold text-stone-900 dark:text-white">Не забиваем вашу подсобку</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Вы получаете оптовую цену за месячный объём, а мы храним запас у себя и привозим его частями каждый понедельник.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <p class="font-bold text-stone-900 dark:text-white">Страховка SOS на следующий день</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Если в четверг или пятницу пошёл наплыв гостей и стаканы кончаются, нажмите кнопку SOS — на следующий день довезём спасительную партию до понедельника.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <p class="font-bold text-stone-900 dark:text-white">Пробный пакет 500 шт.</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Можно заказать один раз, чтобы протестировать плотность двухслойного картона и нашу пунктуальность.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Нижняя навигация в стиле Telegram Mini App -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-t border-stone-200 dark:border-zinc-800 px-3 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1">
+      <button onclick="switchTab('calc')" id="nav-calc" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/>
+        </svg>
+        <span class="text-[11px]">Подписка</span>
       </button>
-      <button class="nav-btn" data-target="sub" onclick="switchScreen('sub')">
-        <span class="nav-icon">📦</span>
-        <span>Подписка</span>
+
+      <button onclick="switchTab('sos')" id="nav-sos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative">
+        <div class="relative">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <span class="absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full bg-red-500"></span>
+        </div>
+        <span class="text-[11px]">Поставка и SOS</span>
       </button>
-      <button class="nav-btn" data-target="modify" onclick="switchScreen('modify')">
-        <span class="nav-icon">⚡</span>
-        <span>Изменить</span>
+
+      <button onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span class="text-[11px]">Тарифы</span>
       </button>
-      <button class="nav-btn" data-target="profile" onclick="switchScreen('profile')">
-        <span class="nav-icon">☕</span>
-        <span>Профиль</span>
+    </div>
+  </nav>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ПОДПИСКИ ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление заявки</h3>
+          <p id="modalOrderSummary" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Тариф «Старт» • 1 500 шт. • 11 250 ₽</p>
+        </div>
+        <button onclick="closeModal('checkoutModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitSubscription(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Название кофейни *</label>
+          <input type="text" id="cafeNameInput" required placeholder="Например: Кофе и Точка" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Адрес доставки *</label>
+          <input type="text" id="cafeAddressInput" required placeholder="Улица, дом, ориентир для курьера" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Телефон или @username в Telegram *</label>
+          <input type="text" id="cafeContactInput" required placeholder="+7 (999) 000-00-00 или @barista" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
+            Подтвердить и отправить заявку
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS (НА СЛЕДУЮЩИЙ ДЕНЬ ДО КОНЦА НЕДЕЛИ) ==================== -->
+  <div id="sosModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 text-[11px] font-bold">
+            SOS-довоз • На следующий день
+          </div>
+          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white mt-1">Спасительная партия до конца недели</h3>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Укажите, сколько стаканов нужно продержаться до планового понедельника</p>
+        </div>
+        <button onclick="closeModal('sosModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Выбор количества стаканов для SOS-партии -->
+      <div class="space-y-2.5 bg-stone-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-stone-200/80 dark:border-zinc-800" id="sosCupsSelector">
+        <!-- Заполняется через JS -->
+      </div>
+
+      <!-- Итог по SOS-довозу -->
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="text-xs text-stone-500 dark:text-zinc-400 block">Доставка: <b class="text-stone-900 dark:text-white" id="sosDeliveryDateLabel">завтра</b> (до конца недели)</span>
+          <span class="text-[11px] text-stone-400" id="sosTariffAppliedLabel">Расчёт по вашему тарифу «Старт»</span>
+        </div>
+        <div class="text-right">
+          <span class="text-xs text-stone-400 block">К оплате за довоз</span>
+          <span id="sosTotalPrice" class="text-lg font-extrabold text-red-600 dark:text-red-400">2 190 ₽</span>
+        </div>
+      </div>
+
+      <div>
+        <input type="text" id="sosCommentInput" placeholder="Кофейня / адрес или комментарий (необязательно)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-xs focus:outline-none focus:border-red-500" />
+      </div>
+
+      <button onclick="submitSosOrder()" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition shadow-lg shadow-red-600/25">
+        Вызвать SOS-доставку на завтра
       </button>
-    </nav>
+    </div>
+  </div>
+
+  <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+  <div id="toastBox" class="fixed top-16 inset-x-4 z-50 max-w-lg mx-auto hidden">
+    <div class="rounded-2xl p-4 bg-stone-900 dark:bg-zinc-800 text-white shadow-xl border border-white/10 flex items-start gap-3">
+      <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <div class="flex-1 text-xs">
+        <p id="toastTitle" class="font-bold text-sm text-white">Заявка принята!</p>
+        <p id="toastBody" class="text-stone-300 mt-0.5 leading-relaxed">Мы свяжемся с вами в Telegram в ближайшее время.</p>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Инициализация Telegram WebApp SDK при открытии внутри Telegram
+    // ==================== ИНИЦИАЛИЗАЦИЯ TELEGRAM WEBAPP ====================
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
-      try {
-        tg.ready();
-        tg.expand();
-        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-        if (user && user.first_name) {
-          document.getElementById('tgUserBadge').textContent = user.first_name;
-        }
-      } catch (e) {
-        // Игнорируем ограничения при запуске вне клиента Telegram
+      tg.ready();
+      tg.expand();
+      if (tg.colorScheme === 'dark') {
+        document.documentElement.classList.add('dark');
       }
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
     }
 
-    const PRICES = {
-      250: 7.20,
-      350: 8.25,
-      450: 9.25
-    };
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
 
-    const WEEKS_PER_MONTH = 4;
-    const MIN_MONTHLY_TOTAL = 1000;
-    const STEP_MONTHLY = 250;
-
-    const state = {
-      monthly: {
-        250: 500,
-        350: 500,
-        450: 0
+    // ==================== АКТУАЛЬНАЯ ТАРИФНАЯ СЕТКА (БЕЗ СКИДОК ЗА СРОК) ====================
+    // Цены в рублях за 1 двухслойный стакан
+    const PRICING_TIERS = {
+      trial: {
+        id: 'trial',
+        name: 'Пробный пакет',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
+        subtitle: 'Разовый заказ ровно на 500 шт. • Кнопка SOS недоступна',
+        prices: { 250: 6.20, 300: 8.00, 400: 8.70 }
       },
-      months: 1,
-      extraWeekly: 100,
-      weeksLeft: 4
+      start: {
+        id: 'start',
+        name: 'Старт',
+        min: 1000,
+        max: 2499,
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300',
+        subtitle: '1 000 – 2 499 шт./мес. • Доставка по понедельникам',
+        prices: { 250: 6.20, 300: 8.00, 400: 8.70 }
+      },
+      standard: {
+        id: 'standard',
+        name: 'Стандарт',
+        min: 2500,
+        max: 4499,
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
+        subtitle: '2 500 – 4 499 шт./мес. • Доставка по понедельникам',
+        prices: { 250: 5.85, 300: 7.60, 400: 8.30 }
+      },
+      flow: {
+        id: 'flow',
+        name: 'Поток',
+        min: 4500,
+        max: Infinity,
+        badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-300',
+        subtitle: 'от 4 500 шт./мес. • Максимальная выгода',
+        prices: { 250: 5.50, 300: 7.20, 400: 7.90 }
+      }
     };
 
-    function getWeeklyFromMonthly(m) {
-      return Math.round(m / WEEKS_PER_MONTH);
+    const CUP_SIZES = [
+      { size: 250, label: '250 мл' },
+      { size: 300, label: '300 мл' },
+      { size: 400, label: '400 мл' }
+    ];
+
+    // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+    let state = {
+      mode: 'subscription', // 'subscription' | 'trial'
+      quantities: {
+        250: 500,
+        300: 500,
+        400: 500
+      },
+      sosQuantities: {
+        250: 100,
+        300: 100,
+        400: 100
+      },
+      sosHistory: []
+    };
+
+    // Форматирование чисел и валюты
+    function formatRub(num) {
+      return num.toLocaleString('ru-RU', { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' ₽';
     }
 
-    function getTotalMonthly() {
-      return state.monthly[250] + state.monthly[350] + state.monthly[450];
+    function formatInt(num) {
+      return Math.round(num).toLocaleString('ru-RU');
     }
 
-    function getTotalWeekly() {
-      return getWeeklyFromMonthly(state.monthly[250]) +
-             getWeeklyFromMonthly(state.monthly[350]) +
-             getWeeklyFromMonthly(state.monthly[450]);
+    // Определение активного тарифа по режиму и суммарному объёму
+    function getActiveTier() {
+      if (state.mode === 'trial') {
+        return PRICING_TIERS.trial;
+      }
+      const total = getTotalQty();
+      if (total >= 4500) return PRICING_TIERS.flow;
+      if (total >= 2500) return PRICING_TIERS.standard;
+      return PRICING_TIERS.start;
     }
 
-    function formatRub(val) {
-      return Math.round(val).toLocaleString('ru-RU') + ' ₽';
+    function getTotalQty() {
+      return state.quantities[250] + state.quantities[300] + state.quantities[400];
     }
 
-    // Изменение объёма в месяц с шагом 250 шт.
-    function changeMonthly(vol, delta) {
-      const next = Math.max(0, state.monthly[vol] + delta);
-      state.monthly[vol] = next;
-      renderConfig();
+    // ==================== ПЕРЕКЛЮЧЕНИЕ РЕЖИМА (ПОДПИСКА / ПРОБНЫЙ 500) ====================
+    function setOrderMode(mode) {
+      state.mode = mode;
+      if (mode === 'trial') {
+        // Фиксируем 500 шт. для пробного заказа (200 + 200 + 100)
+        state.quantities = { 250: 200, 300: 200, 400: 100 };
+      } else if (getTotalQty() < 1000) {
+        state.quantities = { 250: 500, 300: 500, 400: 500 };
+      }
+      renderAll();
     }
 
-    // Корректировка поставки в неделю с автоматическим пересчётом в месяц
-    function changeWeekly(vol, deltaWeekly) {
-      const currentWeekly = getWeeklyFromMonthly(state.monthly[vol]);
-      const nextWeekly = Math.max(0, currentWeekly + deltaWeekly);
-      state.monthly[vol] = nextWeekly * WEEKS_PER_MONTH;
-      renderConfig();
+    // Изменение количества стаканов в основном калькуляторе
+    function changeQty(size, delta) {
+      if (state.mode === 'trial') {
+        // В пробном режиме сохраняем сумму 500 шт., перераспределяя или ограничивая
+        const currentTotal = getTotalQty();
+        const nextVal = state.quantities[size] + delta;
+        if (nextVal < 0 || nextVal > 500) return;
+        if (delta > 0 && currentTotal >= 500) {
+          showToast('Пробный пакет — ровно 500 шт.', 'Уменьшите другой объём, чтобы добавить этот размер.');
+          return;
+        }
+        state.quantities[size] = nextVal;
+      } else {
+        const nextVal = Math.max(0, state.quantities[size] + delta);
+        state.quantities[size] = nextVal;
+      }
+      renderAll();
     }
 
-    function renderSizes() {
-      const container = document.getElementById('sizesContainer');
-      const volumes = [250, 350, 450];
-      container.innerHTML = volumes.map(vol => {
-        const mQty = state.monthly[vol];
-        const wQty = getWeeklyFromMonthly(mQty);
+    function applyPreset(q250, q300, q400) {
+      state.mode = 'subscription';
+      state.quantities = { 250: q250, 300: q300, 400: q400 };
+      renderAll();
+    }
+
+    // ==================== ОТРИСОВКА КАЛЬКУЛЯТОРА И ИНТЕРФЕЙСА ====================
+    function renderAll() {
+      const tier = getActiveTier();
+      const totalQty = getTotalQty();
+      const isTrial = state.mode === 'trial';
+      const step = isTrial ? 50 : 100;
+
+      // Кнопки переключения режима
+      const subBtn = document.getElementById('modeSubBtn');
+      const trialBtn = document.getElementById('modeTrialBtn');
+      if (isTrial) {
+        trialBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-sm flex items-center justify-center gap-1.5';
+        subBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white';
+      } else {
+        subBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-sm';
+        trialBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white flex items-center justify-center gap-1.5';
+      }
+
+      // Бейдж и описание тарифа
+      const tierBadge = document.getElementById('tierBadge');
+      tierBadge.textContent = tier.name;
+      tierBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${tier.badgeClass}`;
+      document.getElementById('tierSubtitle').textContent = tier.subtitle;
+      document.getElementById('totalQtyDisplay').textContent = `${formatInt(totalQty)} шт.`;
+
+      // Прогресс-бар до следующего тарифа
+      const progressWrapper = document.getElementById('tierProgressWrapper');
+      const modeNotice = document.getElementById('modeNotice');
+      const checkoutBtn = document.getElementById('openCheckoutBtn');
+
+      if (isTrial) {
+        progressWrapper.classList.add('hidden');
+        modeNotice.classList.remove('hidden');
+        if (totalQty === 500) {
+          modeNotice.innerHTML = '<b>Пробный пакет собран (500 из 500 шт.).</b> Разовый заказ по цене тарифа «Старт». Кнопка SOS в пробном пакете отключена.';
+          checkoutBtn.disabled = false;
+          checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        } else {
+          modeNotice.innerHTML = `Выбрано <b>${totalQty} из 500 шт.</b> Добавьте ещё <b>${500 - totalQty} шт.</b> для оформления пробного пакета.`;
+          checkoutBtn.disabled = true;
+          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      } else {
+        progressWrapper.classList.remove('hidden');
+        if (totalQty < 1000) {
+          modeNotice.classList.remove('hidden');
+          modeNotice.innerHTML = `Минимальный объём регулярной подписки — <b>1 000 шт./мес.</b> Добавьте ещё <b>${1000 - totalQty} шт.</b> или выберите «Пробный 500 шт.»`;
+          checkoutBtn.disabled = true;
+          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          modeNotice.classList.add('hidden');
+          checkoutBtn.disabled = false;
+          checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Расчёт прогресса
+        const nextHint = document.getElementById('tierNextHint');
+        const progressPct = document.getElementById('tierProgressPct');
+        const progressBar = document.getElementById('tierProgressBar');
+
+        if (totalQty < 2500) {
+          const pct = Math.min(100, Math.round((totalQty / 2500) * 100));
+          nextHint.textContent = `Ещё ${formatInt(2500 - totalQty)} шт. до тарифа «Стандарт» (дешевле на 0,35–0,40 ₽/шт.)`;
+          progressPct.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+        } else if (totalQty < 4500) {
+          const pct = Math.min(100, Math.round(((totalQty - 2500) / 2000) * 100));
+          nextHint.textContent = `Ещё ${formatInt(4500 - totalQty)} шт. до максимального тарифа «Поток»`;
+          progressPct.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+        } else {
+          nextHint.textContent = 'Максимальная выгода! Активирован тариф «Поток»';
+          progressPct.textContent = '100%';
+          progressBar.style.width = '100%';
+        }
+      }
+
+      // Отрисовка карточек стаканчиков
+      const cupsContainer = document.getElementById('cupsContainer');
+      cupsContainer.innerHTML = CUP_SIZES.map(cup => {
+        const qty = state.quantities[cup.size];
+        const unitPrice = tier.prices[cup.size];
+        const rowSum = qty * unitPrice;
+
         return `
-          <div class="size-row">
-            <div class="size-header">
-              <span class="size-title">${vol} мл</span>
-              <span class="size-price">${PRICES[vol].toFixed(2).replace('.', ',')} ₽ / шт.</span>
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 shadow-xs flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-base font-extrabold text-stone-900 dark:text-white">${cup.label}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-200">
+                  ${formatRub(unitPrice)} / шт.
+                </span>
+              </div>
+              <p class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-1.5">
+                ${qty > 0 ? formatRub(rowSum) : '0 ₽'}
+              </p>
             </div>
-            <div class="metrics-grid">
-              <div class="metric-box">
-                <div class="metric-label">В месяц (шаг 250)</div>
-                <div class="stepper">
-                  <button class="btn-step" onclick="changeMonthly(${vol}, -${STEP_MONTHLY})">−</button>
-                  <div class="metric-val">${mQty} шт.</div>
-                  <button class="btn-step" onclick="changeMonthly(${vol}, ${STEP_MONTHLY})">+</button>
-                </div>
+
+            <!-- Степпер количества -->
+            <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-zinc-800 p-1 rounded-xl shrink-0">
+              <button onclick="changeQty(${cup.size}, -${step})" aria-label="Уменьшить" class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-700 text-stone-800 dark:text-white font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+                −
+              </button>
+              <div class="w-16 text-center">
+                <span class="text-sm font-extrabold text-stone-900 dark:text-white block leading-tight">${formatInt(qty)}</span>
+                <span class="text-[10px] text-stone-400 block leading-none">шт.</span>
               </div>
-              <div class="metric-box">
-                <div class="metric-label">В неделю (пн)</div>
-                <div class="stepper">
-                  <button class="btn-step" onclick="changeWeekly(${vol}, -50)">−</button>
-                  <div class="metric-val">${wQty} шт.</div>
-                  <button class="btn-step" onclick="changeWeekly(${vol}, 50)">+</button>
-                </div>
-              </div>
+              <button onclick="changeQty(${cup.size}, ${step})" aria-label="Увеличить" class="w-9 h-9 rounded-lg bg-stone-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+                +
+              </button>
             </div>
           </div>
         `;
       }).join('');
-    }
 
-    function renderMonths() {
-      const grid = document.getElementById('monthsGrid');
-      grid.innerHTML = [1, 2, 3, 4, 5, 6].map(m => `
-        <button class="month-btn ${state.months === m ? 'active' : ''}" onclick="setMonths(${m})">
-          ${m} мес
-        </button>
-      `).join('');
-    }
+      // Итоговая сумма
+      let totalSum = 0;
+      CUP_SIZES.forEach(c => {
+        totalSum += state.quantities[c.size] * tier.prices[c.size];
+      });
+      const avgPrice = totalQty > 0 ? totalSum / totalQty : 0;
 
-    function setMonths(m) {
-      state.months = m;
-      renderMonths();
-      renderSummary();
-    }
+      document.getElementById('summaryPeriodLabel').textContent = isTrial
+        ? 'Разовый пробный заказ (500 шт.)'
+        : 'Итого за месяц (ровная цена)';
+      document.getElementById('totalPriceDisplay').textContent = formatRub(totalSum);
+      document.getElementById('avgPriceDisplay').textContent = totalQty > 0 ? `${formatRub(avgPrice)} / шт.` : '—';
 
-    function renderSummary() {
-      const totalMonthly = getTotalMonthly();
-      const totalWeekly = getTotalWeekly();
-      const totalAllQty = totalMonthly * state.months;
-
-      const monthlyRub =
-        state.monthly[250] * PRICES[250] +
-        state.monthly[350] * PRICES[350] +
-        state.monthly[450] * PRICES[450];
-
-      const totalRub = monthlyRub * state.months;
-
-      const parts = [250, 350, 450]
-        .filter(v => getWeeklyFromMonthly(state.monthly[v]) > 0)
-        .map(v => `${v} мл: ${getWeeklyFromMonthly(state.monthly[v])} шт.`);
-
-      document.getElementById('sumWeekly').textContent = `${totalWeekly} шт.`;
-      document.getElementById('sumWeeklyBreakdown').textContent = parts.length ? parts.join(' • ') : 'не выбрано';
-      document.getElementById('sumTotalQty').textContent = `${totalAllQty.toLocaleString('ru-RU')} шт. (${state.months} мес.)`;
-      document.getElementById('sumTotalPrice').textContent = formatRub(totalRub);
-
-      const minBox = document.getElementById('minCheckBox');
-      const leadBtn = document.getElementById('openLeadBtn');
-
-      if (totalMonthly < MIN_MONTHLY_TOTAL) {
-        minBox.className = 'warn-box warn-danger';
-        minBox.textContent = `Минимум подписки — ${MIN_MONTHLY_TOTAL} шт./мес. Сейчас выбрано ${totalMonthly} шт./мес (не хватает ещё ${MIN_MONTHLY_TOTAL - totalMonthly} шт.).`;
-        leadBtn.disabled = true;
+      // Блок расписания по понедельникам
+      const weeklyScheduleBox = document.getElementById('weeklyScheduleBox');
+      if (isTrial) {
+        weeklyScheduleBox.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">Разовая доставка всей партии (500 шт.)</p>
+              <p class="text-[11px] text-stone-300 mt-0.5">Привезём в ближайший понедельник или по согласованию</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">Бесплатно</span>
+        `;
       } else {
-        minBox.className = 'warn-box warn-ok';
-        minBox.textContent = `Минимум выполнен: ${totalMonthly.toLocaleString('ru-RU')} шт./мес (поставка по понедельникам: ${totalWeekly} шт.).`;
-        leadBtn.disabled = false;
+        const weeklyQty = Math.round(totalQty / 4);
+        weeklyScheduleBox.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">Поставка каждый понедельник</p>
+              <p class="text-[11px] text-stone-300 mt-0.5">~${formatInt(weeklyQty)} шт./нед. • Запас хранится на нашем складе</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">0 ₽ доставка</span>
+        `;
+      }
+
+      // Пресеты скрываем в пробном режиме
+      document.getElementById('presetsBlock').style.display = isTrial ? 'none' : 'flex';
+
+      // Обновляем вкладку SOS в соответствии с текущим тарифом
+      updateSosTabState(tier, totalQty, isTrial);
+    }
+
+    // ==================== ОБНОВЛЕНИЕ ВКЛАДКИ SOS ====================
+    function updateSosTabState(tier, totalQty, isTrial) {
+      const activeSubTitle = document.getElementById('activeSubTitle');
+      const sosEligibilityBadge = document.getElementById('sosEligibilityBadge');
+      const sosWeeklyNorm = document.getElementById('sosWeeklyNorm');
+      const sosTrialLockAlert = document.getElementById('sosTrialLockAlert');
+      const sosMainBtn = document.getElementById('sosMainBtn');
+      const sosCurrentModeLabel = document.getElementById('sosCurrentModeLabel');
+
+      activeSubTitle.textContent = isTrial
+        ? 'Пробный пакет • 500 шт. (разовый)'
+        : `Тариф «${tier.name}» • ${formatInt(totalQty)} шт./мес.`;
+
+      sosWeeklyNorm.textContent = isTrial
+        ? 'Разовая поставка 500 шт.'
+        : `~${formatInt(Math.round(totalQty / 4))} стаканов / нед.`;
+
+      sosCurrentModeLabel.textContent = isTrial ? 'Пробный пакет (500 шт.)' : `Подписка «${tier.name}»`;
+
+      if (isTrial) {
+        // На пробном пакете кнопка SOS заблокирована
+        sosEligibilityBadge.textContent = 'Недоступно на пробном';
+        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-600 dark:bg-zinc-800 dark:text-zinc-400';
+        
+        sosTrialLockAlert.classList.remove('hidden');
+        sosMainBtn.disabled = true;
+        sosMainBtn.className = 'relative z-10 w-full py-4 px-5 rounded-2xl bg-stone-300 dark:bg-zinc-800 text-stone-500 dark:text-zinc-500 font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed';
+        sosMainBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>SOS недоступен на пробном пакете</span>
+        `;
+      } else {
+        // На любой регулярной подписке кнопка SOS активна
+        sosEligibilityBadge.textContent = 'SOS активен';
+        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300';
+        
+        sosTrialLockAlert.classList.add('hidden');
+        sosMainBtn.disabled = false;
+        sosMainBtn.className = 'relative z-10 w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25';
+        sosMainBtn.innerHTML = `
+          <span class="px-2 py-0.5 rounded bg-white text-red-600 text-xs font-black tracking-wide">SOS</span>
+          <span>Довезти стаканы завтра до конца недели</span>
+        `;
       }
     }
 
-    function renderConfig() {
-      renderSizes();
-      renderMonths();
-      renderSummary();
-    }
-
-    function switchScreen(name) {
-      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-      document.getElementById(`screen-${name}`).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === name);
+    // ==================== НАВИГАЦИЯ ПО ВКЛАДКАМ ====================
+    function switchTab(tabId) {
+      ['calc', 'sos', 'info'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+        const navBtn = document.getElementById(`nav-${id}`);
+        if (id === tabId) {
+          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition relative';
+        } else {
+          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative';
+        }
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.getElementById('openLeadBtn').addEventListener('click', () => {
-      const card = document.getElementById('leadFormCard');
-      card.style.display = 'block';
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    // ==================== МОДАЛЬНОЕ ОКНО ОФОРМЛЕНИЯ ПОДПИСКИ ====================
+    function openCheckoutModal() {
+      const tier = getActiveTier();
+      const totalQty = getTotalQty();
+      let totalSum = 0;
+      CUP_SIZES.forEach(c => totalSum += state.quantities[c.size] * tier.prices[c.size]);
 
-    document.getElementById('submitLeadBtn').addEventListener('click', () => {
-      const name = document.getElementById('leadName').value.trim() || 'Владелец кофейни';
-      const address = document.getElementById('leadAddress').value.trim() || 'адрес уточняется';
-      const toast = document.getElementById('leadToast');
-      toast.textContent = `Заявка сформирована для «${name}» (${address}): ${getTotalMonthly()} шт./мес на ${state.months} мес. — ${document.getElementById('sumTotalPrice').textContent}.`;
-      toast.classList.add('show');
-    });
+      document.getElementById('modalOrderSummary').textContent =
+        `${tier.name} • ${formatInt(totalQty)} шт. • ${formatRub(totalSum)}`;
 
-    document.getElementById('sosBtn').addEventListener('click', () => {
-      const addr = document.getElementById('profAddress').value.trim() || 'указанный адрес';
-      const toast = document.getElementById('sosToast');
-      toast.textContent = `SOS-запрос отправлен: 150 стаканов будут доставлены по адресу «${addr}» в течение 60 минут.`;
-      toast.classList.add('show');
-    });
-
-    function changeExtraWeekly(delta) {
-      state.extraWeekly = Math.max(50, state.extraWeekly + delta);
-      renderModify();
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    function changeWeeksLeft(delta) {
-      state.weeksLeft = Math.max(1, Math.min(24, state.weeksLeft + delta));
-      renderModify();
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function renderModify() {
-      document.getElementById('extraWeeklyVal').textContent = `+${state.extraWeekly} шт./нед`;
-      document.getElementById('weeksLeftVal').textContent = `${state.weeksLeft} нед.`;
-      const avgUnitPrice = PRICES[350];
-      const surcharge = state.extraWeekly * state.weeksLeft * avgUnitPrice;
-      document.getElementById('upgradePrice').textContent = formatRub(surcharge);
+    function submitSubscription(e) {
+      e.preventDefault();
+      const tier = getActiveTier();
+      const totalQty = getTotalQty();
+      let totalSum = 0;
+      CUP_SIZES.forEach(c => totalSum += state.quantities[c.size] * tier.prices[c.size]);
+
+      const payload = {
+        type: 'subscription_order',
+        mode: state.mode,
+        tier: tier.name,
+        quantities: state.quantities,
+        prices_per_cup: tier.prices,
+        total_qty: totalQty,
+        total_sum: Number(totalSum.toFixed(2)),
+        cafe_name: document.getElementById('cafeNameInput').value.trim(),
+        address: document.getElementById('cafeAddressInput').value.trim(),
+        contact: document.getElementById('cafeContactInput').value.trim()
+      };
+
+      closeModal('checkoutModal');
+
+      if (tg && tg.sendData) {
+        try {
+          tg.sendData(JSON.stringify(payload));
+        } catch (err) {
+          console.warn('Telegram sendData fallback:', err);
+        }
+      }
+
+      showToast(
+        'Заявка на поставку отправлена!',
+        `${payload.cafe_name}: ${tier.name} (${formatInt(totalQty)} шт. на ${formatRub(totalSum)}). Свяжемся с вами в ближайшее время.`
+      );
     }
 
-    document.getElementById('applyUpgradeBtn').addEventListener('click', () => {
-      const toast = document.getElementById('upgradeToast');
-      toast.textContent = `Апгрейд на +${state.extraWeekly} шт./нед на ${state.weeksLeft} нед. (${document.getElementById('upgradePrice').textContent}) добавлен к расчёту.`;
-      toast.classList.add('show');
+    // ==================== МОДАЛЬНОЕ ОКНО SOS (НА СЛЕДУЮЩИЙ ДЕНЬ ДО КОНЦА НЕДЕЛИ) ====================
+    function openSosModal() {
+      if (state.mode === 'trial') return;
+
+      // По умолчанию предлагаем спасительную партию ~25-30% от недельной нормы по каждому выбранному объёму
+      CUP_SIZES.forEach(c => {
+        const weekly = Math.round(state.quantities[c.size] / 4);
+        state.sosQuantities[c.size] = weekly > 0 ? Math.max(50, Math.round(weekly / 2 / 50) * 50) : 0;
+      });
+      if (state.sosQuantities[250] + state.sosQuantities[300] + state.sosQuantities[400] === 0) {
+        state.sosQuantities = { 250: 100, 300: 100, 400: 0 };
+      }
+
+      // Вычисляем дату завтрашнего дня для наглядности
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
+      document.getElementById('sosDeliveryDateLabel').textContent = `завтра (${tomorrowStr})`;
+
+      renderSosModal();
+      const modal = document.getElementById('sosModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function changeSosQty(size, delta) {
+      state.sosQuantities[size] = Math.max(0, state.sosQuantities[size] + delta);
+      renderSosModal();
+    }
+
+    function renderSosModal() {
+      const tier = getActiveTier();
+      document.getElementById('sosTariffAppliedLabel').textContent = `Расчёт по вашему тарифу «${tier.name}»`;
+
+      const container = document.getElementById('sosCupsSelector');
+      container.innerHTML = CUP_SIZES.map(cup => {
+        const qty = state.sosQuantities[cup.size];
+        const price = tier.prices[cup.size];
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-stone-900 dark:text-white">${cup.label}</span>
+              <span class="text-[11px] text-stone-500 dark:text-zinc-400 ml-1.5">${formatRub(price)}/шт.</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white dark:bg-zinc-900 p-1 rounded-xl border border-stone-200 dark:border-zinc-700">
+              <button type="button" onclick="changeSosQty(${cup.size}, -50)" class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-zinc-800 font-bold text-sm flex items-center justify-center">−</button>
+              <span class="w-14 text-center text-xs font-extrabold">${qty} шт.</span>
+              <button type="button" onclick="changeSosQty(${cup.size}, 50)" class="w-7 h-7 rounded-lg bg-red-600 text-white font-bold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let sosSum = 0;
+      CUP_SIZES.forEach(c => sosSum += state.sosQuantities[c.size] * tier.prices[c.size]);
+      document.getElementById('sosTotalPrice').textContent = formatRub(sosSum);
+    }
+
+    function submitSosOrder() {
+      const totalSosQty = state.sosQuantities[250] + state.sosQuantities[300] + state.sosQuantities[400];
+      if (totalSosQty <= 0) {
+        showToast('Выберите количество стаканов', 'Укажите хотя бы 50 стаканов для спасительной партии до понедельника.');
+        return;
+      }
+
+      const tier = getActiveTier();
+      let sosSum = 0;
+      CUP_SIZES.forEach(c => sosSum += state.sosQuantities[c.size] * tier.prices[c.size]);
+      const comment = document.getElementById('sosCommentInput').value.trim();
+
+      const sosPayload = {
+        type: 'sos_delivery_next_day',
+        delivery_schedule: 'На следующий день (спасительная партия до понедельника)',
+        tier: tier.name,
+        quantities: state.sosQuantities,
+        total_qty: totalSosQty,
+        total_sum: Number(sosSum.toFixed(2)),
+        comment
+      };
+
+      // Сохраняем в локальную историю на экране
+      state.sosHistory.unshift({
+        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        qty: totalSosQty,
+        sum: sosSum,
+        details: `250 мл: ${state.sosQuantities[250]} • 300 мл: ${state.sosQuantities[300]} • 400 мл: ${state.sosQuantities[400]}`
+      });
+      renderSosHistory();
+
+      closeModal('sosModal');
+
+      if (tg && tg.sendData) {
+        try {
+          tg.sendData(JSON.stringify(sosPayload));
+        } catch (err) {
+          console.warn('Telegram sendData fallback:', err);
+        }
+      }
+
+      showToast(
+        'SOS-довоз оформлен на завтра!',
+        `Привезём ${formatInt(totalSosQty)} стаканов на следующий день (${formatRub(sosSum)}), чтобы хватило до конца недели.`
+      );
+    }
+
+    function renderSosHistory() {
+      const block = document.getElementById('sosHistoryBlock');
+      const list = document.getElementById('sosHistoryList');
+      if (state.sosHistory.length === 0) {
+        block.classList.add('hidden');
+        return;
+      }
+      block.classList.remove('hidden');
+      list.innerHTML = state.sosHistory.map(item => `
+        <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/50 text-xs flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-stone-900 dark:text-white block">Довоз завтра • ${formatInt(item.qty)} шт.</span>
+            <span class="text-[11px] text-stone-500 dark:text-zinc-400">${item.details}</span>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold text-red-600 dark:text-red-400 block">${formatRub(item.sum)}</span>
+            <span class="text-[10px] text-stone-400">в ${item.time}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TOAST-УВЕДОМЛЕНИЯ ====================
+    let toastTimer = null;
+    function showToast(title, body) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4500);
+    }
+
+    // Первый рендер при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
     });
-
-    document.getElementById('saveProfileBtn').addEventListener('click', () => {
-      const coffee = document.getElementById('profName').value.trim() || 'Кофейня';
-      const toast = document.getElementById('profileToast');
-      toast.textContent = `Профиль «${coffee}» сохранён.`;
-      toast.classList.add('show');
-    });
-
-    renderConfig();
-    renderModify();
-
-    const TELEGRAM_NOTIFY = {
-  botToken: '9001416949:AAH6GH2bwO8vpqt7StHRUrWcqXzGnZn-kB4',
-  adminChatId: '1422215616'
-};
-
-async function sendTelegramAlert(text) {
-  if (
-    !TELEGRAM_NOTIFY.botToken ||
-    !TELEGRAM_NOTIFY.adminChatId ||
-    TELEGRAM_NOTIFY.botToken.startsWith('ВСТАВЬ_')
-  ) {
-    return;
-  }
-  const url = `https://api.telegram.org/bot${TELEGRAM_NOTIFY.botToken}/sendMessage`;
-  try {
-    await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_NOTIFY.adminChatId,
-        text
-      })
-    });
-  } catch (err) {
-    console.error('Ошибка отправки в Telegram:', err);
-  }
-}
   </script>
 </body>
 </html>
