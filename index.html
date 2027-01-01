@@ -776,6 +776,8 @@
 
   <script>
     const STORAGE_KEY = 'vezu_stakan_state_v1';
+    const TELEGRAM_BOT_TOKEN = '9001416949:AAEbjWnH9q1HHOUoMJ-hr6klotru0-IIAZY';
+    const TELEGRAM_ADMIN_CHAT_ID = '1422215616';
     const SBP_BANKS = [
       'Любой банк по СБП',
       'Сбер',
@@ -1743,6 +1745,19 @@
         }
       }
 
+      const adminText = [
+        '🧾 <b>Новый оплаченный заказ (СБП)</b>',
+        `Номер: <code>${orderRecord.id}</code>`,
+        `Кофейня: <b>${escapeHtml(cafeName)}</b>`,
+        `Адрес: ${escapeHtml(address)}`,
+        `Контакт: ${escapeHtml(contact)}`,
+        `Тариф: ${escapeHtml(info.tier.name)} (${info.isTrial ? 'пробный 1 раз' : `${info.monthsMultiplier} мес.`})`,
+        `Стаканы: ${formatInt(info.totalCups)} шт. (250: ${state.quantities[250] * info.monthsMultiplier}, 300: ${state.quantities[300] * info.monthsMultiplier}, 400: ${state.quantities[400] * info.monthsMultiplier})`,
+        `Крышки: ${formatInt(info.totalLids)} шт. (d80 ${escapeHtml(state.lidColors[80])}: ${state.lids[80] * info.monthsMultiplier}, d90 ${escapeHtml(state.lidColors[90])}: ${state.lids[90] * info.monthsMultiplier})`,
+        `Сумма: <b>${formatRub(info.totalSum)}</b> (${escapeHtml(sbpSession.bank)})`
+      ].join('\n');
+      sendAdminTelegramNotification(adminText);
+
       sbpSession.pendingOrder = null;
       saveToStorage();
       closeModal('checkoutModal');
@@ -1984,10 +1999,45 @@
         }
       }
 
+      const sosAdminText = [
+        '🚨 <b>SOS-довоз на завтра (СБП)</b>',
+        `Кофейня: <b>${escapeHtml(state.profile?.cafeName || 'Не указана')}</b>`,
+        `Адрес: ${escapeHtml(state.profile?.address || '—')}`,
+        `Контакт: ${escapeHtml(state.profile?.contact || '—')}`,
+        `Стаканы: ${formatInt(totalSosCups)} шт. (250: ${state.sosQuantities[250]}, 300: ${state.sosQuantities[300]}, 400: ${state.sosQuantities[400]})`,
+        `Крышки: ${formatInt(totalSosLids)} шт. (d80: ${state.sosLids[80]}, d90: ${state.sosLids[90]})`,
+        `Сумма: <b>${formatRub(sosSum)}</b>`,
+        comment ? `Комментарий: ${escapeHtml(comment)}` : ''
+      ].filter(Boolean).join('\n');
+      sendAdminTelegramNotification(sosAdminText);
+
       showToast(
         'SOS-довоз оплачен по СБП и оформлен на завтра!',
         `Привезём ${formatInt(totalSosCups)} стак. и ${formatInt(totalSosLids)} крыш. (${formatRub(sosSum)}), чтобы хватило до понедельника.`
       );
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function sendAdminTelegramNotification(htmlText) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_ADMIN_CHAT_ID) return;
+      const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_ADMIN_CHAT_ID,
+          text: htmlText,
+          parse_mode: 'HTML'
+        })
+      }).catch(err => {
+        console.warn('Telegram Bot API notification error:', err);
+      });
     }
 
     function renderSosHistory() {
