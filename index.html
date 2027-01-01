@@ -193,9 +193,6 @@
             <span class="text-xs font-bold text-stone-700 dark:text-zinc-300 block">2. Крышки флип-топ (шаг 50 шт.)</span>
             <span class="text-[11px] text-stone-400">Можно взять меньше стаканов или 0</span>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
-            Выгоднее рынка
-          </span>
         </div>
 
         <!-- Карточки крышек d 80 мм и d 90 мм -->
@@ -213,7 +210,7 @@
             </svg>
           </div>
           <div>
-            <span class="text-xs font-bold text-emerald-950 dark:text-emerald-200 block">Выгода vs мелкий опт Москвы</span>
+            <span class="text-xs font-bold text-emerald-950 dark:text-emerald-200 block">Выгода</span>
             <span id="savingsBreakdownText" class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 block mt-0.5">
               На стаканах и крышках за месяц
             </span>
@@ -502,43 +499,137 @@
       </div>
     </section>
 
+    <!-- ==================== ВКЛАДКА 4: ПРОФИЛЬ И ПОДПИСКА ==================== -->
+    <section id="tab-profile" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 dark:text-zinc-500">Профиль кофейни</span>
+            <h2 id="profileCafeName" class="text-base font-extrabold text-stone-900 dark:text-white mt-0.5">Профиль ещё не создан</h2>
+            <p id="profileMetaLine" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Создастся автоматически при первой отправке заказа</p>
+          </div>
+          <span id="subStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-200 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300 shrink-0">
+            Не активна
+          </span>
+        </div>
+
+        <div id="profileDetailsBox" class="grid grid-cols-1 gap-1.5 text-xs bg-stone-50 dark:bg-zinc-800/60 p-3 rounded-xl border border-stone-100 dark:border-zinc-800 text-stone-600 dark:text-zinc-300">
+          <div>Адрес: <b id="profileAddressVal">—</b></div>
+          <div>Контакт: <b id="profileContactVal">—</b></div>
+          <div>Telegram ID: <b id="profileTgIdVal">локальный режим</b></div>
+        </div>
+
+        <!-- Обратный отсчёт и прогресс подписки -->
+        <div id="subCountdownBox" class="rounded-xl p-3.5 bg-stone-900 dark:bg-zinc-950 text-white border border-stone-800 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-stone-400">Остаток до истечения подписки</span>
+            <span id="subDurationLabel" class="font-bold text-amber-400">—</span>
+          </div>
+          <div id="subCountdownDisplay" class="text-lg font-extrabold tracking-tight">Подписка не оформлена</div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="subProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-stone-400">
+            <span id="subStartDateText">Старт: —</span>
+            <span id="subEndDateText">Окончание: —</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- История заказов -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">История заказов</h3>
+          <span id="ordersCountBadge" class="text-[11px] font-semibold text-stone-400">0</span>
+        </div>
+        <div id="ordersHistoryList" class="space-y-2 text-xs">
+          <p class="text-stone-400">Заказов пока нет.</p>
+        </div>
+      </div>
+
+      <!-- История SOS-заявок в профиле -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">История SOS-довозов</h3>
+          <span id="profileSosCountBadge" class="text-[11px] font-semibold text-stone-400">0</span>
+        </div>
+        <div id="profileSosHistoryList" class="space-y-2 text-xs">
+          <p class="text-stone-400">SOS-довозов пока нет.</p>
+        </div>
+      </div>
+
+      <!-- Сброс локальных данных с подтверждением в UI -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-red-200/80 dark:border-red-900/50 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs font-extrabold text-red-700 dark:text-red-400">Локальные данные (localStorage)</h3>
+            <p class="text-[11px] text-stone-500 dark:text-zinc-400">Профиль, подписка, история заказов и черновик</p>
+          </div>
+          <button id="resetStorageBtn" type="button" onclick="requestStorageReset()" class="px-3 py-2 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-xs font-bold hover:bg-red-100 transition shrink-0">
+            Сбросить
+          </button>
+        </div>
+        <div id="resetConfirmBar" class="hidden rounded-xl p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 flex items-center justify-between gap-2 text-xs">
+          <span class="text-red-900 dark:text-red-200 font-medium">Удалить все локальные данные безвозвратно?</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="cancelStorageReset()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 text-stone-700 dark:text-zinc-200 font-semibold border border-stone-200 dark:border-zinc-700">
+              Отмена
+            </button>
+            <button type="button" onclick="confirmStorageReset()" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">
+              Удалить
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Нижняя навигация в стиле Telegram Mini App -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-t border-stone-200 dark:border-zinc-800 px-3 py-2">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1">
-      <button onclick="switchTab('calc')" id="nav-calc" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition">
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-t border-stone-200 dark:border-zinc-800 px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+      <button onclick="switchTab('calc')" id="nav-calc" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/>
         </svg>
-        <span class="text-[11px]">Конфигуратор</span>
+        <span class="text-[10px]">Конфигуратор</span>
       </button>
 
-      <button onclick="switchTab('sos')" id="nav-sos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative">
+      <button onclick="switchTab('sos')" id="nav-sos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative">
         <div class="relative">
           <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
           </svg>
           <span class="absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full bg-red-500"></span>
         </div>
-        <span class="text-[11px]">Поставка и SOS</span>
+        <span class="text-[10px]">SOS</span>
       </button>
 
-      <button onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition">
+      <button onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        <span class="text-[11px]">О сервисе</span>
+        <span class="text-[10px]">О сервисе</span>
+      </button>
+
+      <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative">
+        <div class="relative">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="profileNavDot" class="hidden absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <span class="text-[10px]">Профиль</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАЯВКИ ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАЯВКИ И СБП ==================== -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление заявки</h3>
+          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление и оплата СБП</h3>
           <p id="modalOrderSummary" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Тариф «Старт» • 2 000 стак. + 1 300 крыш.</p>
         </div>
         <button onclick="closeModal('checkoutModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
@@ -550,7 +641,8 @@
       <div id="modalOrderDetailsBox" class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 border border-stone-200/80 dark:border-zinc-700 text-xs space-y-1 text-stone-600 dark:text-zinc-300">
       </div>
 
-      <form id="checkoutForm" onsubmit="submitSubscription(event)" class="space-y-3">
+      <!-- Шаг 1: Данные кофейни -->
+      <form id="checkoutForm" onsubmit="prepareSbpPayment(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Название кофейни *</label>
           <input type="text" id="cafeNameInput" required placeholder="Например: Кафе А" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
@@ -571,14 +663,62 @@
             Скопировать
           </button>
           <button type="submit" class="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
-            Отправить заявку менеджеру
+            Перейти к оплате по СБП
           </button>
         </div>
       </form>
+
+      <!-- Шаг 2: Блок оплаты по СБП -->
+      <div id="sbpPaymentPanel" class="hidden rounded-2xl p-4 bg-stone-50 dark:bg-zinc-800/70 border border-stone-200 dark:border-zinc-700 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-black">СБП</span>
+            <span class="text-xs font-extrabold text-stone-900 dark:text-white">Оплата по Системе быстрых платежей</span>
+          </div>
+          <span id="sbpTimerBadge" class="text-xs font-bold text-amber-600 dark:text-amber-400">05:00</span>
+        </div>
+
+        <!-- Выбор банка -->
+        <div>
+          <span class="text-[11px] font-semibold text-stone-500 dark:text-zinc-400 block mb-1.5">Выберите банк:</span>
+          <div id="sbpBanksGrid" class="grid grid-cols-3 gap-1.5 text-[11px]"></div>
+        </div>
+
+        <!-- QR-код и сумма -->
+        <div class="flex items-center gap-3.5 bg-white dark:bg-zinc-900 p-3 rounded-xl border border-stone-200 dark:border-zinc-800">
+          <div id="sbpQrContainer" class="w-24 h-24 shrink-0 rounded-lg bg-white p-1.5 border border-stone-200 flex items-center justify-center"></div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <span class="text-[11px] text-stone-400 block">К оплате по СБП:</span>
+            <span id="sbpAmountDisplay" class="text-lg font-extrabold text-stone-900 dark:text-white block">0 ₽</span>
+            <span id="sbpStatusText" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block">Ожидает оплаты</span>
+            <div class="flex gap-1.5 pt-1 flex-wrap">
+              <button type="button" onclick="openSbpBankLink()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">
+                Открыть в банке
+              </button>
+              <button type="button" onclick="copySbpLink()" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-200 text-[11px] font-semibold">
+                Ссылка СБП
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="checkSbpStatus()" class="py-2.5 px-3 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs font-bold text-stone-800 dark:text-zinc-200 hover:bg-stone-100 transition">
+            Проверить статус
+          </button>
+          <button type="button" onclick="confirmSbpPayment()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition shadow-sm">
+            Подтвердить оплату СБП (демо)
+          </button>
+        </div>
+
+        <button type="button" onclick="backToCheckoutForm()" class="w-full text-[11px] text-stone-500 hover:text-stone-900 dark:hover:text-white font-semibold">
+          ← Изменить данные кофейни
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS + СБП ==================== -->
   <div id="sosModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
@@ -616,7 +756,7 @@
       </div>
 
       <button onclick="submitSosOrder()" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition shadow-lg shadow-red-600/25">
-        Вызвать SOS-доставку на завтра
+        Оплатить SOS по СБП (демо) и вызвать на завтра
       </button>
     </div>
   </div>
@@ -635,16 +775,124 @@
   </div>
 
   <script>
-    // ==================== ИНИЦИАЛИЗАЦИЯ TELEGRAM WEBAPP ====================
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.colorScheme === 'dark') {
-        document.documentElement.classList.add('dark');
+    const STORAGE_KEY = 'vezu_stakan_state_v1';
+    const SBP_BANKS = [
+      'Любой банк по СБП',
+      'Сбер',
+      'Т-Банк',
+      'Альфа-Банк',
+      'ВТБ',
+      'Райффайзен'
+    ];
+
+    // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+    let state = {
+      mode: 'subscription', // 'subscription' | 'trial'
+      months: 1, // 1..6 месяцев для регулярной подписки (без скидок)
+      quantities: {
+        250: 800,
+        300: 700,
+        400: 500
+      },
+      lids: {
+        80: 1000,
+        90: 300
+      },
+      lidColors: {
+        80: 'Чёрные',
+        90: 'Чёрные'
+      },
+      profile: null, // { cafeName, address, contact, tgUser, tgId, createdAt }
+      subscription: null, // { status, months, startedAt, expiresAt, tierName, totalCups, totalLids, totalSum, bank }
+      ordersHistory: [],
+      sosQuantities: {
+        250: 50,
+        300: 50,
+        400: 50
+      },
+      sosLids: {
+        80: 100,
+        90: 50
+      },
+      sosHistory: []
+    };
+
+    let sbpSession = {
+      bank: 'Любой банк по СБП',
+      amount: 0,
+      link: '',
+      timerSeconds: 300,
+      timerInterval: null,
+      checksCount: 0,
+      pendingOrder: null
+    };
+
+    function saveToStorage() {
+      try {
+        const snapshot = {
+          mode: state.mode,
+          months: state.months,
+          quantities: state.quantities,
+          lids: state.lids,
+          lidColors: state.lidColors,
+          profile: state.profile,
+          subscription: state.subscription,
+          ordersHistory: state.ordersHistory,
+          sosHistory: state.sosHistory
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (err) {
+        console.warn('localStorage save error:', err);
       }
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.mode === 'subscription' || parsed.mode === 'trial') state.mode = parsed.mode;
+        if (parsed.months >= 1 && parsed.months <= 6) state.months = parsed.months;
+        if (parsed.quantities) state.quantities = { ...state.quantities, ...parsed.quantities };
+        if (parsed.lids) state.lids = { ...state.lids, ...parsed.lids };
+        if (parsed.lidColors) state.lidColors = { ...state.lidColors, ...parsed.lidColors };
+        if (parsed.profile) state.profile = parsed.profile;
+        if (parsed.subscription) state.subscription = parsed.subscription;
+        if (Array.isArray(parsed.ordersHistory)) state.ordersHistory = parsed.ordersHistory;
+        if (Array.isArray(parsed.sosHistory)) state.sosHistory = parsed.sosHistory;
+
+        if (state.profile) {
+          if (document.getElementById('cafeNameInput')) document.getElementById('cafeNameInput').value = state.profile.cafeName || '';
+          if (document.getElementById('cafeAddressInput')) document.getElementById('cafeAddressInput').value = state.profile.address || '';
+          if (document.getElementById('cafeContactInput')) document.getElementById('cafeContactInput').value = state.profile.contact || '';
+        }
+      } catch (err) {
+        console.warn('localStorage load error:', err);
+      }
+    }
+
+    function requestStorageReset() {
+      document.getElementById('resetConfirmBar').classList.remove('hidden');
+    }
+
+    function cancelStorageReset() {
+      document.getElementById('resetConfirmBar').classList.add('hidden');
+    }
+
+    function confirmStorageReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.mode = 'subscription';
+      state.months = 1;
+      state.quantities = { 250: 800, 300: 700, 400: 500 };
+      state.lids = { 80: 1000, 90: 300 };
+      state.lidColors = { 80: 'Чёрные', 90: 'Чёрные' };
+      state.profile = null;
+      state.subscription = null;
+      state.ordersHistory = [];
+      state.sosHistory = [];
+      document.getElementById('resetConfirmBar').classList.add('hidden');
+      renderAll();
+      showToast('Данные очищены', 'Локальный профиль, подписка и история удалены.');
     }
 
     function toggleTheme() {
@@ -721,33 +969,17 @@
       { size: 400, label: '400 мл' }
     ];
 
-    // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
-    let state = {
-      mode: 'subscription', // 'subscription' | 'trial'
-      quantities: {
-        250: 800,
-        300: 700,
-        400: 500
-      },
-      lids: {
-        80: 1000,
-        90: 300
-      },
-      lidColors: {
-        80: 'Чёрные',
-        90: 'Чёрные'
-      },
-      sosQuantities: {
-        250: 50,
-        300: 50,
-        400: 50
-      },
-      sosLids: {
-        80: 100,
-        90: 50
-      },
-      sosHistory: []
-    };
+    // Инициализация Telegram WebApp SDK
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.colorScheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
 
     // Форматирование чисел и валюты
     function formatRub(num) {
@@ -847,6 +1079,13 @@
 
     function setLidColor(diameter, colorName) {
       state.lidColors[diameter] = colorName;
+      saveToStorage();
+      renderAll();
+    }
+
+    function setSubscriptionMonths(m) {
+      state.months = Math.min(6, Math.max(1, Number(m) || 1));
+      saveToStorage();
       renderAll();
     }
 
@@ -856,9 +1095,67 @@
       const totalCups = getTotalCupsQty();
       const totalLids = getTotalLidsQty();
       const isTrial = state.mode === 'trial';
+      const monthsMultiplier = isTrial ? 1 : state.months;
       const cupStep = isTrial ? 50 : 100;
 
-      // Кнопки режима
+      // 3. Подсчёт итогов (ровная цена за единицу * кол-во месяцев для подписки)
+      let cupsSumMonth = 0;
+      let marketCupsSumMonth = 0;
+      CUP_SIZES.forEach(c => {
+        cupsSumMonth += state.quantities[c.size] * tier.prices[c.size];
+        marketCupsSumMonth += state.quantities[c.size] * MARKET_CUP_PRICES[c.size];
+      });
+
+      const lidsSumMonth = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
+      const marketLidsSumMonth = (state.lids[80] * LIDS_CONFIG[80].marketPrice) + (state.lids[90] * LIDS_CONFIG[90].marketPrice);
+
+      const monthlySum = cupsSumMonth + lidsSumMonth;
+      const totalOrderSum = monthlySum * monthsMultiplier;
+      const totalSavings = (Math.max(0, marketCupsSumMonth - cupsSumMonth) + Math.max(0, marketLidsSumMonth - lidsSumMonth)) * monthsMultiplier;
+
+      document.getElementById('monthlySavingsDisplay').textContent = `${formatRub(totalSavings)}`;
+      document.getElementById('savingsBreakdownText').textContent = isTrial
+        ? 'На стаканах и крышках (разово)'
+        : `За ${monthsMultiplier} мес. (без скидок за срок)`;
+
+      // Селектор срока подписки (1..6 мес.)
+      const durationSelectorHtml = isTrial
+        ? `<div class="flex items-center justify-between text-xs bg-white/5 rounded-xl px-3 py-2">
+             <span class="text-stone-300">Срок поставки:</span>
+             <span class="font-bold text-amber-400">Разовый (500 шт.)</span>
+           </div>`
+        : `<div class="space-y-1.5">
+             <div class="flex items-center justify-between text-[11px] text-stone-400">
+               <span>Срок подписки (цена за шт. ровная):</span>
+               <span class="text-white font-semibold">${formatRub(monthlySum)} / мес.</span>
+             </div>
+             <div class="grid grid-cols-6 gap-1">
+               ${[1, 2, 3, 4, 5, 6].map(m => `
+                 <button type="button" onclick="setSubscriptionMonths(${m})" class="py-1.5 rounded-lg text-xs font-bold transition ${state.months === m ? 'bg-amber-500 text-zinc-950' : 'bg-white/10 text-stone-200 hover:bg-white/20'}">
+                   ${m} мес.
+                 </button>
+               `).join('')}
+             </div>
+           </div>`;
+
+      let durationHolder = document.getElementById('durationSelectorHolder');
+      if (!durationHolder) {
+        durationHolder = document.createElement('div');
+        durationHolder.id = 'durationSelectorHolder';
+        const summaryCard = document.getElementById('totalPriceDisplay').closest('.rounded-2xl');
+        summaryCard.insertBefore(durationHolder, document.getElementById('weeklyScheduleBox'));
+      }
+      durationHolder.innerHTML = durationSelectorHtml;
+
+      document.getElementById('summaryPeriodLabel').textContent = isTrial
+        ? 'Разовый пробный заказ'
+        : `Итого за ${monthsMultiplier} мес. (ровная цена)`;
+      document.getElementById('totalPriceDisplay').textContent = formatRub(totalOrderSum);
+      document.getElementById('totalCompositionSub').textContent =
+        `Стаканы: ${formatRub(cupsSumMonth * monthsMultiplier)} • Крышки: ${formatRub(lidsSumMonth * monthsMultiplier)}`;
+      document.getElementById('totalItemsBadge').textContent =
+        `${formatInt(totalCups * monthsMultiplier)} стак. + ${formatInt(totalLids * monthsMultiplier)} крыш.`;
+
       const subBtn = document.getElementById('modeSubBtn');
       const trialBtn = document.getElementById('modeTrialBtn');
       if (isTrial) {
@@ -1046,38 +1343,6 @@
         `;
       }).join('');
 
-      // 3. Подсчёт итогов и экономии vs мелкий опт Москвы
-      let cupsSum = 0;
-      let marketCupsSum = 0;
-      CUP_SIZES.forEach(c => {
-        cupsSum += state.quantities[c.size] * tier.prices[c.size];
-        marketCupsSum += state.quantities[c.size] * MARKET_CUP_PRICES[c.size];
-      });
-
-      const lidsSum = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
-      const marketLidsSum = (state.lids[80] * LIDS_CONFIG[80].marketPrice) + (state.lids[90] * LIDS_CONFIG[90].marketPrice);
-
-      const totalOrderSum = cupsSum + lidsSum;
-      const cupsSavings = Math.max(0, marketCupsSum - cupsSum);
-      const lidsSavings = Math.max(0, marketLidsSum - lidsSum);
-      const totalSavings = cupsSavings + lidsSavings;
-
-      // Обновляем карточку выгоды
-      document.getElementById('monthlySavingsDisplay').textContent = `+${formatRub(totalSavings)}`;
-      document.getElementById('savingsBreakdownText').textContent = totalLids > 0
-        ? `Стаканы: +${formatRub(cupsSavings)} • Крышки: +${formatRub(lidsSavings)}`
-        : `Выгода на стаканах по тарифу «${tier.name}»`;
-
-      // Обновляем чёрную итоговую карточку
-      document.getElementById('summaryPeriodLabel').textContent = isTrial
-        ? 'Разовый пробный заказ'
-        : 'Итого за месяц (ровная цена)';
-      document.getElementById('totalPriceDisplay').textContent = formatRub(totalOrderSum);
-      document.getElementById('totalCompositionSub').textContent =
-        `Стаканы: ${formatRub(cupsSum)} • Крышки: ${formatRub(lidsSum)}`;
-      document.getElementById('totalItemsBadge').textContent =
-        `${formatInt(totalCups)} стак. + ${formatInt(totalLids)} крыш.`;
-
       // Расписание поставок по понедельникам
       const weeklyScheduleBox = document.getElementById('weeklyScheduleBox');
       if (isTrial) {
@@ -1114,6 +1379,10 @@
 
       // Обновляем вкладку «Поставка и SOS»
       updateSosTabState(tier, totalCups, totalLids, isTrial);
+      renderProfileTab();
+      renderOrdersHistory();
+      renderSosHistory();
+      saveToStorage();
     }
 
     // ==================== ОБНОВЛЕНИЕ ВКЛАДКИ «ПОСТАВКА И SOS» ====================
@@ -1131,7 +1400,6 @@
 
       sosCurrentModeLabel.textContent = isTrial ? 'Пробный · 500 шт.' : `Подписка «${tier.name}»`;
 
-      // Еженедельная коробка (деление на 4 недели)
       const div = isTrial ? 1 : 4;
       const w250 = Math.round(state.quantities[250] / div);
       const w300 = Math.round(state.quantities[300] / div);
@@ -1157,7 +1425,6 @@
       if (isTrial) {
         sosEligibilityBadge.textContent = 'Недоступно на пробном';
         sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-600 dark:bg-zinc-800 dark:text-zinc-400 shrink-0';
-        
         sosTrialLockAlert.classList.remove('hidden');
         sosMainBtn.disabled = true;
         sosMainBtn.className = 'relative z-10 w-full py-4 px-5 rounded-2xl bg-stone-300 dark:bg-zinc-800 text-stone-500 dark:text-zinc-500 font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed';
@@ -1168,7 +1435,6 @@
       } else {
         sosEligibilityBadge.textContent = 'SOS активен';
         sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0';
-        
         sosTrialLockAlert.classList.add('hidden');
         sosMainBtn.disabled = false;
         sosMainBtn.className = 'relative z-10 w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25';
@@ -1181,60 +1447,20 @@
 
     // ==================== НАВИГАЦИЯ ПО ВКЛАДКАМ ====================
     function switchTab(tabId) {
-      ['calc', 'sos', 'info'].forEach(id => {
+      ['calc', 'sos', 'info', 'profile'].forEach(id => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
         const navBtn = document.getElementById(`nav-${id}`);
         if (id === tabId) {
-          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition relative';
+          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 font-semibold transition relative';
         } else {
-          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative';
+          navBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative';
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== ОФОРМЛЕНИЕ ПОДПИСКИ И КОПИРОВАНИЕ ====================
-    function buildOrderSummaryLines() {
-      const tier = getActiveTier();
-      const totalCups = getTotalCupsQty();
-      const totalLids = getTotalLidsQty();
-
-      let cupsSum = 0;
-      CUP_SIZES.forEach(c => cupsSum += state.quantities[c.size] * tier.prices[c.size]);
-      const lidsSum = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
-      const totalSum = cupsSum + lidsSum;
-
-      return {
-        tier,
-        totalCups,
-        totalLids,
-        cupsSum,
-        lidsSum,
-        totalSum,
-        lines: [
-          `Тариф: ${tier.name} (${state.mode === 'trial' ? 'пробный 1 раз' : 'подписка, ПН'})`,
-          `Стаканы (${formatInt(totalCups)} шт.): 250 мл — ${state.quantities[250]}, 300 мл — ${state.quantities[300]}, 400 мл — ${state.quantities[400]} (${formatRub(cupsSum)})`,
-          `Крышки (${formatInt(totalLids)} шт.): d 80 (${state.lidColors[80]}) — ${state.lids[80]}, d 90 (${state.lidColors[90]}) — ${state.lids[90]} (${formatRub(lidsSum)})`,
-          `Итого: ${formatRub(totalSum)}`
-        ]
-      };
-    }
-
-    function openCheckoutModal() {
-      const info = buildOrderSummaryLines();
-      document.getElementById('modalOrderSummary').textContent =
-        `${info.tier.name} • ${formatInt(info.totalCups)} стак. + ${formatInt(info.totalLids)} крыш. • ${formatRub(info.totalSum)}`;
-
-      document.getElementById('modalOrderDetailsBox').innerHTML = info.lines
-        .map(line => `<div>${line}</div>`)
-        .join('');
-
-      const modal = document.getElementById('checkoutModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
     function closeModal(modalId) {
+      if (modalId === 'checkoutModal') stopSbpTimer();
       const modal = document.getElementById(modalId);
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -1242,9 +1468,9 @@
 
     function copyOrderSummaryText() {
       const info = buildOrderSummaryLines();
-      const cafeName = document.getElementById('cafeNameInput').value.trim() || 'Кафе А';
-      const address = document.getElementById('cafeAddressInput').value.trim();
-      const contact = document.getElementById('cafeContactInput').value.trim();
+      const cafeName = document.getElementById('cafeNameInput').value.trim() || state.profile?.cafeName || 'Кафе А';
+      const address = document.getElementById('cafeAddressInput').value.trim() || state.profile?.address || '';
+      const contact = document.getElementById('cafeContactInput').value.trim() || state.profile?.contact || '';
 
       const textToCopy = [
         `Заявка «везу стакан» — ${cafeName}`,
@@ -1263,53 +1489,380 @@
         document.execCommand('copy');
         showToast('Заявка скопирована', 'Можете вставить текст в чат с менеджером.');
       } catch (err) {
-        showToast('Не удалось скопировать', 'Отправьте заявку кнопкой рядом.');
+        showToast('Не удалось скопировать', 'Отправьте заявку через оплату по СБП.');
       }
       document.body.removeChild(textarea);
     }
 
-    function submitSubscription(e) {
-      e.preventDefault();
-      const info = buildOrderSummaryLines();
+    // ==================== СВОДКА ЗАКАЗА И ОПЛАТА ПО СБП ====================
+    function buildOrderSummaryLines() {
+      const tier = getActiveTier();
+      const totalCups = getTotalCupsQty();
+      const totalLids = getTotalLidsQty();
+      const isTrial = state.mode === 'trial';
+      const monthsMultiplier = isTrial ? 1 : state.months;
 
-      const payload = {
-        type: 'subscription_order',
-        mode: state.mode,
-        tier: info.tier.name,
-        cups: state.quantities,
-        lids: {
-          d80: { qty: state.lids[80], color: state.lidColors[80], price: LIDS_CONFIG[80].price },
-          d90: { qty: state.lids[90], color: state.lidColors[90], price: LIDS_CONFIG[90].price }
-        },
-        total_cups: info.totalCups,
-        total_lids: info.totalLids,
-        total_sum: Number(info.totalSum.toFixed(2)),
-        cafe_name: document.getElementById('cafeNameInput').value.trim(),
-        address: document.getElementById('cafeAddressInput').value.trim(),
-        contact: document.getElementById('cafeContactInput').value.trim()
+      let cupsSumMonth = 0;
+      CUP_SIZES.forEach(c => cupsSumMonth += state.quantities[c.size] * tier.prices[c.size]);
+      const lidsSumMonth = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
+
+      const cupsSum = cupsSumMonth * monthsMultiplier;
+      const lidsSum = lidsSumMonth * monthsMultiplier;
+      const totalSum = cupsSum + lidsSum;
+
+      return {
+        tier,
+        isTrial,
+        monthsMultiplier,
+        totalCups: totalCups * monthsMultiplier,
+        totalLids: totalLids * monthsMultiplier,
+        monthlyCups: totalCups,
+        monthlyLids: totalLids,
+        cupsSum,
+        lidsSum,
+        totalSum,
+        lines: [
+          `Тариф: ${tier.name} (${isTrial ? 'пробный 1 раз' : `подписка на ${monthsMultiplier} мес., поставки по ПН`})`,
+          `Стаканы (${formatInt(totalCups * monthsMultiplier)} шт.): 250 мл — ${state.quantities[250] * monthsMultiplier}, 300 мл — ${state.quantities[300] * monthsMultiplier}, 400 мл — ${state.quantities[400] * monthsMultiplier} (${formatRub(cupsSum)})`,
+          `Крышки (${formatInt(totalLids * monthsMultiplier)} шт.): d 80 (${state.lidColors[80]}) — ${state.lids[80] * monthsMultiplier}, d 90 (${state.lidColors[90]}) — ${state.lids[90] * monthsMultiplier} (${formatRub(lidsSum)})`,
+          `Итого к оплате: ${formatRub(totalSum)}`
+        ]
+      };
+    }
+
+    function openCheckoutModal() {
+      const info = buildOrderSummaryLines();
+      document.getElementById('modalOrderSummary').textContent =
+        `${info.tier.name} • ${info.isTrial ? 'разовый' : `${info.monthsMultiplier} мес.`} • ${formatRub(info.totalSum)}`;
+
+      document.getElementById('modalOrderDetailsBox').innerHTML = info.lines
+        .map(line => `<div>${line}</div>`)
+        .join('');
+
+      if (state.profile) {
+        if (!document.getElementById('cafeNameInput').value) document.getElementById('cafeNameInput').value = state.profile.cafeName || '';
+        if (!document.getElementById('cafeAddressInput').value) document.getElementById('cafeAddressInput').value = state.profile.address || '';
+        if (!document.getElementById('cafeContactInput').value) document.getElementById('cafeContactInput').value = state.profile.contact || '';
+      }
+
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('sbpPaymentPanel').classList.add('hidden');
+      stopSbpTimer();
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function prepareSbpPayment(e) {
+      e.preventDefault();
+      const cafeName = document.getElementById('cafeNameInput').value.trim();
+      const address = document.getElementById('cafeAddressInput').value.trim();
+      const contact = document.getElementById('cafeContactInput').value.trim();
+      if (!cafeName || !address || !contact) return;
+
+      const info = buildOrderSummaryLines();
+      const tgUser = tg?.initDataUnsafe?.user || null;
+
+      // Автоматически создаём или обновляем профиль кофейни
+      state.profile = {
+        cafeName,
+        address,
+        contact,
+        tgUser: tgUser ? `@${tgUser.username || tgUser.first_name}` : contact,
+        tgId: tgUser?.id ? String(tgUser.id) : (state.profile?.tgId || 'локальный режим'),
+        createdAt: state.profile?.createdAt || new Date().toISOString()
+      };
+      saveToStorage();
+      renderProfileTab();
+
+      sbpSession.amount = Number(info.totalSum.toFixed(2));
+      sbpSession.link = `https://qr.nspk.ru/AS10000000000000000000000000000001?type=02&bank=100000000111&sum=${Math.round(sbpSession.amount * 100)}&cur=RUB&crc=AB75`;
+      sbpSession.checksCount = 0;
+      sbpSession.pendingOrder = {
+        cafeName,
+        address,
+        contact,
+        info
       };
 
-      closeModal('checkoutModal');
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('sbpPaymentPanel').classList.remove('hidden');
+      document.getElementById('sbpAmountDisplay').textContent = formatRub(sbpSession.amount);
+      document.getElementById('sbpStatusText').textContent = 'Ожидает оплаты';
+      document.getElementById('sbpStatusText').className = 'text-[11px] font-semibold text-amber-600 dark:text-amber-400 block';
+
+      renderSbpBanks();
+      renderSbpQrSvg();
+      startSbpTimer();
+    }
+
+    function backToCheckoutForm() {
+      stopSbpTimer();
+      document.getElementById('sbpPaymentPanel').classList.add('hidden');
+      document.getElementById('checkoutForm').classList.remove('hidden');
+    }
+
+    function renderSbpBanks() {
+      const grid = document.getElementById('sbpBanksGrid');
+      grid.innerHTML = SBP_BANKS.map(bank => `
+        <button type="button" onclick="selectSbpBank('${bank}')" class="px-2 py-1.5 rounded-lg border text-left font-semibold truncate transition ${sbpSession.bank === bank ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-indigo-400'}">
+          ${bank}
+        </button>
+      `).join('');
+    }
+
+    function selectSbpBank(bankName) {
+      sbpSession.bank = bankName;
+      renderSbpBanks();
+    }
+
+    function renderSbpQrSvg() {
+      const container = document.getElementById('sbpQrContainer');
+      const cells = [];
+      const size = 11;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+          const hash = ((r * 7 + c * 13 + Math.round(sbpSession.amount)) % 3 === 0);
+          if (isFinder || hash) {
+            cells.push(`<rect x="${c * 8 + 4}" y="${r * 8 + 4}" width="6" height="6" rx="1" fill="#18181b"/>`);
+          }
+        }
+      }
+      container.innerHTML = `<svg viewBox="0 0 96 96" class="w-full h-full">${cells.join('')}</svg>`;
+    }
+
+    function startSbpTimer() {
+      stopSbpTimer();
+      sbpSession.timerSeconds = 300;
+      updateSbpTimerBadge();
+      sbpSession.timerInterval = setInterval(() => {
+        sbpSession.timerSeconds = Math.max(0, sbpSession.timerSeconds - 1);
+        updateSbpTimerBadge();
+        if (sbpSession.timerSeconds === 0) {
+          stopSbpTimer();
+          document.getElementById('sbpStatusText').textContent = 'Время QR-кода истекло';
+        }
+      }, 1000);
+    }
+
+    function stopSbpTimer() {
+      if (sbpSession.timerInterval) {
+        clearInterval(sbpSession.timerInterval);
+        sbpSession.timerInterval = null;
+      }
+    }
+
+    function updateSbpTimerBadge() {
+      const mins = String(Math.floor(sbpSession.timerSeconds / 60)).padStart(2, '0');
+      const secs = String(sbpSession.timerSeconds % 60).padStart(2, '0');
+      const badge = document.getElementById('sbpTimerBadge');
+      if (badge) badge.textContent = `${mins}:${secs}`;
+    }
+
+    function openSbpBankLink() {
+      showToast(`Переход в ${sbpSession.bank}`, 'В демо-режиме нажмите «Подтвердить оплату СБП (демо)» ниже.');
+    }
+
+    function copySbpLink() {
+      const textarea = document.createElement('textarea');
+      textarea.value = sbpSession.link;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ссылка СБП скопирована', 'Платёжная ссылка СБП в буфере обмена.');
+      } catch (err) {
+        showToast('Ссылка СБП готова', sbpSession.link);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function checkSbpStatus() {
+      sbpSession.checksCount += 1;
+      if (sbpSession.checksCount >= 2) {
+        confirmSbpPayment();
+      } else {
+        document.getElementById('sbpStatusText').textContent = 'Платёж в обработке банка... Нажмите ещё раз или подтвердите';
+        showToast('Проверяем платёж в СБП', 'Банк обрабатывает операцию. Повторите проверку или нажмите «Подтвердить оплату».');
+      }
+    }
+
+    function confirmSbpPayment() {
+      if (!sbpSession.pendingOrder) return;
+      stopSbpTimer();
+
+      const { cafeName, address, contact, info } = sbpSession.pendingOrder;
+      const now = new Date();
+      const expires = new Date(now);
+      if (info.isTrial) {
+        expires.setDate(expires.getDate() + 7);
+      } else {
+        expires.setMonth(expires.getMonth() + info.monthsMultiplier);
+      }
+
+      if (!info.isTrial) {
+        state.subscription = {
+          status: 'active',
+          months: info.monthsMultiplier,
+          startedAt: now.toISOString(),
+          expiresAt: expires.toISOString(),
+          tierName: info.tier.name,
+          monthlyCups: info.monthlyCups,
+          monthlyLids: info.monthlyLids,
+          totalSum: Number(info.totalSum.toFixed(2)),
+          bank: sbpSession.bank
+        };
+      }
+
+      const orderRecord = {
+        id: `ORD-${Date.now().toString().slice(-6)}`,
+        createdAt: now.toISOString(),
+        cafeName,
+        address,
+        contact,
+        mode: state.mode,
+        months: info.monthsMultiplier,
+        tierName: info.tier.name,
+        totalCups: info.totalCups,
+        totalLids: info.totalLids,
+        totalSum: Number(info.totalSum.toFixed(2)),
+        bank: sbpSession.bank,
+        status: 'Оплачено (СБП)'
+      };
+      state.ordersHistory.unshift(orderRecord);
 
       if (tg && tg.sendData) {
         try {
-          tg.sendData(JSON.stringify(payload));
+          tg.sendData(JSON.stringify({ type: 'subscription_paid_sbp', ...orderRecord }));
         } catch (err) {
           console.warn('Telegram sendData fallback:', err);
         }
       }
 
+      sbpSession.pendingOrder = null;
+      saveToStorage();
+      closeModal('checkoutModal');
+      renderAll();
+      switchTab('profile');
+
       showToast(
-        'Заявка на поставку отправлена!',
-        `${payload.cafe_name}: ${info.tier.name} (${formatInt(info.totalCups)} стак. + ${formatInt(info.totalLids)} крыш. на ${formatRub(info.totalSum)}).`
+        info.isTrial ? 'Пробный заказ оплачен по СБП!' : 'Подписка оплачена и активна!',
+        `${cafeName}: ${info.tier.name} (${formatRub(info.totalSum)} через ${sbpSession.bank}).`
       );
+    }
+
+    // ==================== ПРОФИЛЬ И ОБРАТНЫЙ ОТСЧЁТ ====================
+    function formatRemainingTime(expiresIso) {
+      const diffMs = new Date(expiresIso).getTime() - Date.now();
+      if (diffMs <= 0) return { expired: true, text: 'Срок подписки истёк' };
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const mins = totalMinutes % 60;
+      return {
+        expired: false,
+        text: `${days} дн. ${hours} ч. ${mins} мин.`
+      };
+    }
+
+    function renderProfileTab() {
+      const nameEl = document.getElementById('profileCafeName');
+      const metaEl = document.getElementById('profileMetaLine');
+      const addrEl = document.getElementById('profileAddressVal');
+      const contactEl = document.getElementById('profileContactVal');
+      const tgIdEl = document.getElementById('profileTgIdVal');
+      const navDot = document.getElementById('profileNavDot');
+
+      if (state.profile) {
+        nameEl.textContent = state.profile.cafeName;
+        const createdDate = new Date(state.profile.createdAt).toLocaleDateString('ru-RU');
+        metaEl.textContent = `Профиль создан ${createdDate}`;
+        addrEl.textContent = state.profile.address || '—';
+        contactEl.textContent = state.profile.contact || '—';
+        tgIdEl.textContent = state.profile.tgId || 'локальный режим';
+      } else {
+        nameEl.textContent = 'Профиль ещё не создан';
+        metaEl.textContent = 'Создастся автоматически при первой отправке заказа';
+        addrEl.textContent = '—';
+        contactEl.textContent = '—';
+        tgIdEl.textContent = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : 'локальный режим';
+      }
+
+      const statusBadge = document.getElementById('subStatusBadge');
+      const durationLabel = document.getElementById('subDurationLabel');
+      const countdownEl = document.getElementById('subCountdownDisplay');
+      const progressEl = document.getElementById('subProgressBar');
+      const startEl = document.getElementById('subStartDateText');
+      const endEl = document.getElementById('subEndDateText');
+
+      if (state.subscription) {
+        const sub = state.subscription;
+        const rem = formatRemainingTime(sub.expiresAt);
+        const startMs = new Date(sub.startedAt).getTime();
+        const endMs = new Date(sub.expiresAt).getTime();
+        const totalDuration = Math.max(1, endMs - startMs);
+        const leftRatio = Math.max(0, Math.min(1, (endMs - Date.now()) / totalDuration));
+
+        if (!rem.expired) {
+          statusBadge.textContent = 'Активна';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0';
+          navDot.classList.remove('hidden');
+        } else {
+          statusBadge.textContent = 'Истекла';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300 shrink-0';
+          navDot.classList.add('hidden');
+        }
+
+        durationLabel.textContent = `${sub.tierName} • ${sub.months} мес.`;
+        countdownEl.textContent = rem.text;
+        progressEl.style.width = `${Math.round(leftRatio * 100)}%`;
+        startEl.textContent = `Старт: ${new Date(sub.startedAt).toLocaleDateString('ru-RU')}`;
+        endEl.textContent = `До: ${new Date(sub.expiresAt).toLocaleDateString('ru-RU')}`;
+      } else {
+        statusBadge.textContent = 'Не активна';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-stone-200 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300 shrink-0';
+        navDot.classList.add('hidden');
+        durationLabel.textContent = '—';
+        countdownEl.textContent = 'Подписка не оформлена';
+        progressEl.style.width = '0%';
+        startEl.textContent = 'Старт: —';
+        endEl.textContent = 'Окончание: —';
+      }
+    }
+
+    function renderOrdersHistory() {
+      const badge = document.getElementById('ordersCountBadge');
+      const list = document.getElementById('ordersHistoryList');
+      badge.textContent = String(state.ordersHistory.length);
+
+      if (state.ordersHistory.length === 0) {
+        list.innerHTML = '<p class="text-stone-400">Заказов пока нет.</p>';
+        return;
+      }
+
+      list.innerHTML = state.ordersHistory.map(ord => `
+        <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-200/70 dark:border-zinc-700/70 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-stone-900 dark:text-white block">${ord.tierName} • ${ord.mode === 'trial' ? 'пробный' : `${ord.months} мес.`}</span>
+            <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">${formatInt(ord.totalCups)} стак. + ${formatInt(ord.totalLids)} крыш.</span>
+            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">${ord.status} (${ord.bank})</span>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold text-stone-900 dark:text-white block">${formatRub(ord.totalSum)}</span>
+            <span class="text-[10px] text-stone-400">${new Date(ord.createdAt).toLocaleDateString('ru-RU')}</span>
+          </div>
+        </div>
+      `).join('');
     }
 
     // ==================== МОДАЛЬНОЕ ОКНО SOS ====================
     function openSosModal() {
       if (state.mode === 'trial') return;
 
-      // По умолчанию 150 стаканов (50 + 50 + 50) и крышки
       state.sosQuantities = { 250: 50, 300: 50, 400: 50 };
       state.sosLids = {
         80: state.lids[80] > 0 ? 100 : 0,
@@ -1320,6 +1873,10 @@
       tomorrow.setDate(tomorrow.getDate() + 1);
       const tomorrowStr = tomorrow.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
       document.getElementById('sosDeliveryDateLabel').textContent = `завтра (${tomorrowStr})`;
+
+      if (state.profile && !document.getElementById('sosCommentInput').value.trim()) {
+        document.getElementById('sosCommentInput').value = `${state.profile.cafeName}${state.profile.address ? `, ${state.profile.address}` : ''}`;
+      }
 
       renderSosModal();
       const modal = document.getElementById('sosModal');
@@ -1405,39 +1962,30 @@
       sosSum += (state.sosLids[80] * LIDS_CONFIG[80].price) + (state.sosLids[90] * LIDS_CONFIG[90].price);
       const comment = document.getElementById('sosCommentInput').value.trim();
 
-      const sosPayload = {
-        type: 'sos_delivery_next_day',
-        delivery_schedule: 'На завтра (спасительная партия до понедельника)',
-        tier: tier.name,
-        cups: state.sosQuantities,
-        lids: state.sosLids,
-        total_cups: totalSosCups,
-        total_lids: totalSosLids,
-        total_sum: Number(sosSum.toFixed(2)),
-        comment
-      };
-
-      state.sosHistory.unshift({
+      const sosRecord = {
         time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        date: new Date().toLocaleDateString('ru-RU'),
         cups: totalSosCups,
         lids: totalSosLids,
-        sum: sosSum,
-        details: `Стаканы: ${totalSosCups} шт. • Крышки: ${totalSosLids} шт.`
-      });
-      renderSosHistory();
+        sum: Number(sosSum.toFixed(2)),
+        details: `Стаканы: ${totalSosCups} шт. • Крышки: ${totalSosLids} шт.${comment ? ` • ${comment}` : ''} • Оплачено по СБП`
+      };
 
+      state.sosHistory.unshift(sosRecord);
+      saveToStorage();
+      renderSosHistory();
       closeModal('sosModal');
 
       if (tg && tg.sendData) {
         try {
-          tg.sendData(JSON.stringify(sosPayload));
+          tg.sendData(JSON.stringify({ type: 'sos_delivery_paid_sbp', ...sosRecord }));
         } catch (err) {
           console.warn('Telegram sendData fallback:', err);
         }
       }
 
       showToast(
-        'SOS-довоз оформлен на завтра!',
+        'SOS-довоз оплачен по СБП и оформлен на завтра!',
         `Привезём ${formatInt(totalSosCups)} стак. и ${formatInt(totalSosLids)} крыш. (${formatRub(sosSum)}), чтобы хватило до понедельника.`
       );
     }
@@ -1445,12 +1993,19 @@
     function renderSosHistory() {
       const block = document.getElementById('sosHistoryBlock');
       const list = document.getElementById('sosHistoryList');
+      const profileBadge = document.getElementById('profileSosCountBadge');
+      const profileList = document.getElementById('profileSosHistoryList');
+
+      if (profileBadge) profileBadge.textContent = String(state.sosHistory.length);
+
       if (state.sosHistory.length === 0) {
         block.classList.add('hidden');
+        if (profileList) profileList.innerHTML = '<p class="text-stone-400">SOS-довозов пока нет.</p>';
         return;
       }
+
       block.classList.remove('hidden');
-      list.innerHTML = state.sosHistory.map(item => `
+      const itemsHtml = state.sosHistory.map(item => `
         <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/50 text-xs flex items-center justify-between gap-2">
           <div>
             <span class="font-bold text-stone-900 dark:text-white block">Довоз завтра • ${formatInt(item.cups)} стак. + ${formatInt(item.lids)} крыш.</span>
@@ -1458,10 +2013,13 @@
           </div>
           <div class="text-right shrink-0">
             <span class="font-extrabold text-red-600 dark:text-red-400 block">${formatRub(item.sum)}</span>
-            <span class="text-[10px] text-stone-400">в ${item.time}</span>
+            <span class="text-[10px] text-stone-400">${item.date || ''} в ${item.time}</span>
           </div>
         </div>
       `).join('');
+
+      list.innerHTML = itemsHtml;
+      if (profileList) profileList.innerHTML = itemsHtml;
     }
 
     // ==================== TOAST-УВЕДОМЛЕНИЯ ====================
@@ -1478,7 +2036,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
       renderAll();
+      setInterval(() => {
+        if (state.subscription) renderProfileTab();
+      }, 60000);
     });
   </script>
 </body>
