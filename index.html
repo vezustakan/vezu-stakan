@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>везу стакан — B2B подписка на стаканчики</title>
+  <title>везу стакан — B2B подписка на стаканчики и крышки</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,14 +39,13 @@
   </script>
 
   <style>
-    /* Плавные переходы и системная адаптация */
+    /* Базовые стили и адаптация под Telegram Mini App */
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
 
-    /* Кастомный скроллбар для чистого вида */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -56,7 +55,6 @@
       border-radius: 9999px;
     }
 
-    /* Анимация пульсации для SOS */
     @keyframes pulse-ring {
       0% { transform: scale(0.95); opacity: 0.7; }
       70% { transform: scale(1.08); opacity: 0; }
@@ -89,14 +87,14 @@
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="font-extrabold text-base tracking-tight leading-none">везу стакан</h1>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">B2B</span>
+            <h1 class="font-extrabold text-base tracking-tight leading-none lowercase">везу стакан</h1>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">B2B</span>
           </div>
-          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Двухслойные • Доставка по ПН</p>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Стаканы и крышки • Поставки по ПН</p>
         </div>
       </div>
 
-      <!-- Переключатель темы (для браузера и ручной проверки) -->
+      <!-- Переключатель темы -->
       <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Сменить тему" class="p-2 rounded-xl bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition">
         <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -111,7 +109,7 @@
   <!-- Основной контент (вкладки) -->
   <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-28 space-y-4">
 
-    <!-- ==================== ВКЛАДКА 1: КАЛЬКУЛЯТОР ПОДПИСКИ ==================== -->
+    <!-- ==================== ВКЛАДКА 1: КОНФИГУРАТОР ==================== -->
     <section id="tab-calc" class="space-y-4">
       
       <!-- Переключатель режима: Регулярная подписка / Пробный пакет 500 шт. -->
@@ -125,93 +123,132 @@
         </button>
       </div>
 
-      <!-- Плашка текущего тарифа и прогресс-бар до следующего -->
+      <!-- Плашка текущего тарифа и прогресс-бар -->
       <div id="tierCard" class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 shadow-sm space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-medium text-stone-500 dark:text-zinc-400">Активный тариф:</span>
+              <span class="text-xs font-medium text-stone-500 dark:text-zinc-400">Тариф стаканов:</span>
               <span id="tierBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                 Старт
               </span>
             </div>
             <p id="tierSubtitle" class="text-xs text-stone-500 dark:text-zinc-400 mt-1">
-              1 000 – 2 499 шт./мес. • Доставка по понедельникам
+              1 000 – 2 499 стаканов/мес. • Поставки по ПН
             </p>
           </div>
           <div class="text-right">
-            <span class="text-[11px] text-stone-400 dark:text-zinc-500 block">Всего в заказе</span>
-            <span id="totalQtyDisplay" class="text-lg font-extrabold text-stone-900 dark:text-white">1 500 шт.</span>
+            <span class="text-[11px] text-stone-400 dark:text-zinc-500 block">Стаканов в мес.</span>
+            <span id="totalQtyDisplay" class="text-lg font-extrabold text-stone-900 dark:text-white">2 000 шт.</span>
           </div>
         </div>
 
         <!-- Прогресс до следующего тарифа -->
         <div id="tierProgressWrapper" class="space-y-1.5 pt-1">
-          <div class="flex justify-between text-[11px] font-medium">
-            <span id="tierNextHint" class="text-stone-600 dark:text-zinc-300">Добавьте ещё 1 000 шт. до тарифа «Стандарт»</span>
-            <span id="tierProgressPct" class="text-amber-600 dark:text-amber-400 font-semibold">60%</span>
+          <div class="flex justify-between text-[11px] font-medium gap-2">
+            <span id="tierNextHint" class="text-stone-600 dark:text-zinc-300">Ещё 500 шт. до тарифа «Стандарт»</span>
+            <span id="tierProgressPct" class="text-amber-600 dark:text-amber-400 font-semibold shrink-0">80%</span>
           </div>
           <div class="w-full h-2 bg-stone-100 dark:bg-zinc-800 rounded-full overflow-hidden">
-            <div id="tierProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 60%"></div>
+            <div id="tierProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 80%"></div>
           </div>
         </div>
 
-        <!-- Предупреждение о минимуме или пробном пакете -->
+        <!-- Уведомление о минимуме или пробном пакете -->
         <div id="modeNotice" class="hidden rounded-xl p-2.5 text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200/70 dark:border-amber-800/50">
         </div>
       </div>
 
-      <!-- Карточки выбора объёмов (250 мл, 300 мл, 400 мл) -->
-      <div class="space-y-3" id="cupsContainer">
+      <!-- Быстрые пресеты стаканов (над счётчиками) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between px-0.5">
+          <span class="text-xs font-bold text-stone-700 dark:text-zinc-300">1. Двухслойные стаканы (шаг 100 шт.)</span>
+          <span class="text-[11px] text-stone-400">Пресеты:</span>
+        </div>
+        <div id="presetsBlock" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button onclick="applyTrialPreset()" class="shrink-0 text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 hover:border-amber-500 transition">
+            Пробный · 500 шт.
+          </button>
+          <button onclick="applyPreset(800, 700, 500)" class="shrink-0 text-xs font-medium px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+            Старт · 2 000 шт.
+          </button>
+          <button onclick="applyPreset(1400, 1200, 900)" class="shrink-0 text-xs font-medium px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+            Стандарт · 3 500 шт.
+          </button>
+          <button onclick="applyPreset(2200, 1900, 1400)" class="shrink-0 text-xs font-medium px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
+            Поток · 5 500 шт.
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточки выбора объёмов (250 мл, 300 мл, 400 мл — строго без подписей напитков) -->
+      <div class="space-y-2.5" id="cupsContainer">
         <!-- Генерируется через JS -->
       </div>
 
-      <!-- Быстрые пресеты для подписки -->
-      <div id="presetsBlock" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <span class="text-xs text-stone-500 dark:text-zinc-400 shrink-0">Пресеты:</span>
-        <button onclick="applyPreset(800, 700, 500)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
-          Старт · 2 000 шт.
-        </button>
-        <button onclick="applyPreset(1400, 1200, 900)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
-          Стандарт · 3 500 шт.
-        </button>
-        <button onclick="applyPreset(2200, 1900, 1400)" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:border-amber-500 transition">
-          Поток · 5 500 шт.
-        </button>
+      <!-- ==================== РАЗДЕЛЬНЫЙ БЛОК: КРЫШКИ ФЛИП-ТОП ==================== -->
+      <div class="pt-2 space-y-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <div>
+            <span class="text-xs font-bold text-stone-700 dark:text-zinc-300 block">2. Крышки флип-топ (шаг 50 шт.)</span>
+            <span class="text-[11px] text-stone-400">Можно взять меньше стаканов или 0</span>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+            Выгоднее рынка
+          </span>
+        </div>
+
+        <!-- Карточки крышек d 80 мм и d 90 мм -->
+        <div class="space-y-2.5" id="lidsContainer">
+          <!-- Генерируется через JS -->
+        </div>
+      </div>
+
+      <!-- Динамический расчёт экономии относительно мелкого опта Москвы -->
+      <div id="savingsCard" class="rounded-2xl p-3.5 bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-emerald-950 dark:text-emerald-200 block">Выгода vs мелкий опт Москвы</span>
+            <span id="savingsBreakdownText" class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 block mt-0.5">
+              На стаканах и крышках за месяц
+            </span>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <span id="monthlySavingsDisplay" class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">+1 620 ₽</span>
+          <span class="text-[10px] text-emerald-700/80 dark:text-emerald-400/80 block">экономия / мес.</span>
+        </div>
       </div>
 
       <!-- Итоговая сводка и график поставок -->
       <div class="rounded-2xl p-4 bg-stone-900 dark:bg-zinc-900 text-white border border-stone-800 shadow-md space-y-3.5">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-start justify-between border-b border-white/10 pb-3 gap-2">
           <div>
             <span id="summaryPeriodLabel" class="text-xs text-stone-400 block">Итого за месяц (ровная цена)</span>
-            <span id="totalPriceDisplay" class="text-2xl font-extrabold tracking-tight text-white">11 250 ₽</span>
+            <span id="totalPriceDisplay" class="text-2xl font-extrabold tracking-tight text-white">18 115 ₽</span>
+            <span id="totalCompositionSub" class="text-[11px] text-stone-400 block mt-0.5">
+              Стаканы: 14 910 ₽ • Крышки: 3 205 ₽
+            </span>
           </div>
-          <div class="text-right">
-            <span class="text-xs text-stone-400 block">Средняя цена</span>
-            <span id="avgPriceDisplay" class="text-sm font-bold text-amber-400">7,50 ₽ / шт.</span>
+          <div class="text-right shrink-0">
+            <span class="text-xs text-stone-400 block">Позиций в мес.</span>
+            <span id="totalItemsBadge" class="text-xs font-bold text-amber-400 block mt-0.5">2 000 стак. + 1 300 крыш.</span>
           </div>
         </div>
 
         <!-- Логистика: по понедельникам -->
         <div id="weeklyScheduleBox" class="bg-white/5 rounded-xl p-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-white">Поставка каждый понедельник</p>
-              <p id="weeklyBreakdownText" class="text-[11px] text-stone-300 mt-0.5">~375 шт./нед. • Запас хранится на нашем складе</p>
-            </div>
-          </div>
-          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">0 ₽ доставка</span>
+          <!-- Обновляется через JS -->
         </div>
 
         <!-- Кнопка оформления заявки -->
         <button id="openCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
-          <span>Оформить подписку</span>
+          <span>Оформить заказ</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path d="M5 12h14m-7-7 7 7-7 7"/>
           </svg>
@@ -219,31 +256,32 @@
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 2: МОЯ ПОСТАВКА И КНОПКА SOS ==================== -->
+    <!-- ==================== ВКЛАДКА 2: ПОСТАВКА И SOS ==================== -->
     <section id="tab-sos" class="hidden space-y-4">
       
       <!-- Статус текущей подписки кофейни -->
       <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 dark:text-zinc-500">Текущий статус</span>
-            <h2 id="activeSubTitle" class="text-base font-bold text-stone-900 dark:text-white mt-0.5">Тариф «Старт» • 1 500 шт./мес.</h2>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 dark:text-zinc-500">Текущий план</span>
+            <h2 id="activeSubTitle" class="text-base font-bold text-stone-900 dark:text-white mt-0.5">Тариф «Старт» • 2 000 стак./мес.</h2>
           </div>
-          <span id="sosEligibilityBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+          <span id="sosEligibilityBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0">
             SOS активен
           </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-100 dark:border-zinc-800">
-            <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">Плановая поставка</span>
-            <span class="text-sm font-bold text-stone-900 dark:text-white mt-0.5 block">Каждый понедельник</span>
-            <span id="sosWeeklyNorm" class="text-[11px] text-stone-500 dark:text-zinc-400">~375 стаканов / нед.</span>
+        <!-- Разбивка еженедельной поставки по понедельникам (4 недели в месяц) -->
+        <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-100 dark:border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-900 dark:text-white">4 отгрузки в месяц — каждый понедельник</span>
+            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">0 ₽ доставка</span>
           </div>
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/70 border border-stone-100 dark:border-zinc-800">
-            <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">Довоз по SOS</span>
-            <span class="text-sm font-bold text-red-600 dark:text-red-400 mt-0.5 block">На следующий день</span>
-            <span class="text-[11px] text-stone-500 dark:text-zinc-400">Партия до понедельника</span>
+          <p class="text-[11px] text-stone-500 dark:text-zinc-400">
+            Весь месячный запас хранится на нашем складе и не занимает место в кофейне. Примерный состав одной еженедельной коробки:
+          </p>
+          <div id="weeklyBoxBreakdown" class="grid grid-cols-2 gap-2 pt-1 text-xs">
+            <!-- Заполняется через JS -->
           </div>
         </div>
       </div>
@@ -258,9 +296,9 @@
             </svg>
           </div>
           <div>
-            <h3 class="text-base font-extrabold text-stone-900 dark:text-white">Заканчиваются стаканы до понедельника?</h3>
+            <h3 class="text-base font-extrabold text-stone-900 dark:text-white">Заканчиваются стаканы или крышки до понедельника?</h3>
             <p class="text-xs text-stone-600 dark:text-zinc-300 mt-1 leading-relaxed">
-              Нажмите кнопку <b>SOS</b> — мы соберём спасительную партию стаканчиков, чтобы вам хватило до конца недели, и <b>привезём её уже завтра (на следующий день)</b> по цене вашего тарифа.
+              Нажмите <b>SOS</b> — мы соберём спасительную партию до конца недели и <b>привезём её уже завтра</b> по ценам вашего активного тарифа.
             </p>
           </div>
         </div>
@@ -272,7 +310,7 @@
           </svg>
           <div class="text-xs text-stone-600 dark:text-zinc-300">
             <span class="font-bold text-stone-900 dark:text-white block">Кнопка SOS недоступна на «Пробном пакете»</span>
-            Экстренный довоз на следующий день до конца недели включается при переходе на любую регулярную подписку («Старт», «Стандарт» или «Поток»).
+            Экстренный довоз на завтра включается на любых регулярных тарифах от 1 000 стаканов/мес. («Старт», «Стандарт», «Поток»).
           </div>
         </div>
 
@@ -280,34 +318,33 @@
         <div class="relative">
           <button id="sosMainBtn" onclick="openSosModal()" class="relative z-10 w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25">
             <span class="px-2 py-0.5 rounded bg-white text-red-600 text-xs font-black tracking-wide">SOS</span>
-            <span>Довезти стаканы завтра до конца недели</span>
+            <span>SOS — спасительный довоз на завтра</span>
           </button>
         </div>
 
-        <!-- Переключатель для теста в превью (если пользователь хочет проверить вид при Пробном vs Подписке) -->
         <div class="pt-2 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between text-[11px] text-stone-400 dark:text-zinc-500">
-          <span>Режим в калькуляторе: <b id="sosCurrentModeLabel" class="text-stone-600 dark:text-zinc-300">Подписка</b></span>
+          <span>Режим в конфигураторе: <b id="sosCurrentModeLabel" class="text-stone-600 dark:text-zinc-300">Подписка «Старт»</b></span>
           <button onclick="switchTab('calc')" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline">
-            Изменить объём →
+            Изменить состав →
           </button>
         </div>
       </div>
 
-      <!-- Лог отправленных SOS-запросов в текущей сессии -->
+      <!-- Лог отправленных SOS-запросов -->
       <div id="sosHistoryBlock" class="hidden rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400">Заявки на довоз (SOS)</h4>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400">Заявки на SOS-довоз</h4>
         <div id="sosHistoryList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 3: ТАРИФЫ И УСЛОВИЯ ==================== -->
+    <!-- ==================== ВКЛАДКА 3: О СЕРВИСЕ И ТАРИФЫ ==================== -->
     <section id="tab-info" class="hidden space-y-4">
       
-      <!-- Полная таблица цен -->
+      <!-- Полная таблица цен на стаканы и крышки -->
       <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 overflow-hidden shadow-sm">
         <div class="p-4 border-b border-stone-100 dark:border-zinc-800">
-          <h2 class="text-base font-extrabold text-stone-900 dark:text-white">Тарифная сетка «везу стакан»</h2>
-          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Цена за 1 двухслойный стакан • Без скидок за срок, честная цена сразу</p>
+          <h2 class="text-base font-extrabold text-stone-900 dark:text-white">Цены «везу стакан» vs рынок</h2>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Фиксированные цены без скидок за срок • Дешевле мелкого опта Москвы</p>
         </div>
 
         <div class="overflow-x-auto">
@@ -315,78 +352,129 @@
             <thead>
               <tr class="bg-stone-50 dark:bg-zinc-800/80 text-stone-500 dark:text-zinc-400 border-b border-stone-200 dark:border-zinc-800">
                 <th class="py-2.5 px-3 font-semibold">Тариф / Объём</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right">250 мл</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right">300 мл</th>
+                <th class="py-2.5 px-2 font-semibold text-right">250 мл</th>
+                <th class="py-2.5 px-2 font-semibold text-right">300 мл</th>
                 <th class="py-2.5 px-3 font-semibold text-right">400 мл</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-100 dark:divide-zinc-800">
               <tr>
-                <td class="py-3 px-3">
+                <td class="py-2.5 px-3">
                   <span class="font-bold text-stone-900 dark:text-white block">Пробный (1 раз)</span>
-                  <span class="text-[11px] text-stone-400">ровно 500 шт. • без SOS</span>
+                  <span class="text-[10px] text-stone-400">ровно 500 шт. • без SOS</span>
                 </td>
-                <td class="py-3 px-2.5 text-right font-semibold">6,20 ₽</td>
-                <td class="py-3 px-2.5 text-right font-semibold">8,00 ₽</td>
-                <td class="py-3 px-3 text-right font-semibold">8,70 ₽</td>
+                <td class="py-2.5 px-2 text-right font-semibold">6,20 ₽</td>
+                <td class="py-2.5 px-2 text-right font-semibold">8,00 ₽</td>
+                <td class="py-2.5 px-3 text-right font-semibold">8,70 ₽</td>
               </tr>
               <tr>
-                <td class="py-3 px-3">
+                <td class="py-2.5 px-3">
                   <span class="font-bold text-emerald-700 dark:text-emerald-400 block">Старт</span>
-                  <span class="text-[11px] text-stone-400">1 000 – 2 500 шт./мес.</span>
+                  <span class="text-[10px] text-stone-400">1 000 – 2 499 шт./мес.</span>
                 </td>
-                <td class="py-3 px-2.5 text-right font-bold">6,20 ₽</td>
-                <td class="py-3 px-2.5 text-right font-bold">8,00 ₽</td>
-                <td class="py-3 px-3 text-right font-bold">8,70 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">6,20 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">8,00 ₽</td>
+                <td class="py-2.5 px-3 text-right font-bold">8,70 ₽</td>
               </tr>
               <tr>
-                <td class="py-3 px-3">
+                <td class="py-2.5 px-3">
                   <span class="font-bold text-amber-600 dark:text-amber-400 block">Стандарт</span>
-                  <span class="text-[11px] text-stone-400">2 500 – 4 500 шт./мес.</span>
+                  <span class="text-[10px] text-stone-400">2 500 – 4 499 шт./мес.</span>
                 </td>
-                <td class="py-3 px-2.5 text-right font-bold">5,85 ₽</td>
-                <td class="py-3 px-2.5 text-right font-bold">7,60 ₽</td>
-                <td class="py-3 px-3 text-right font-bold">8,30 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">5,85 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">7,60 ₽</td>
+                <td class="py-2.5 px-3 text-right font-bold">8,30 ₽</td>
               </tr>
               <tr>
-                <td class="py-3 px-3">
+                <td class="py-2.5 px-3">
                   <span class="font-bold text-purple-600 dark:text-purple-400 block">Поток</span>
-                  <span class="text-[11px] text-stone-400">от 4 500 шт./мес.</span>
+                  <span class="text-[10px] text-stone-400">от 4 500 шт./мес.</span>
                 </td>
-                <td class="py-3 px-2.5 text-right font-bold">5,50 ₽</td>
-                <td class="py-3 px-2.5 text-right font-bold">7,20 ₽</td>
-                <td class="py-3 px-3 text-right font-bold">7,90 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">5,50 ₽</td>
+                <td class="py-2.5 px-2 text-right font-bold">7,20 ₽</td>
+                <td class="py-2.5 px-3 text-right font-bold">7,90 ₽</td>
+              </tr>
+              <tr class="bg-stone-50/70 dark:bg-zinc-800/40 text-stone-400">
+                <td class="py-2 px-3 text-[11px]">Мелкий опт (рынок)</td>
+                <td class="py-2 px-2 text-right line-through">~6,50 ₽</td>
+                <td class="py-2 px-2 text-right line-through">~8,40 ₽</td>
+                <td class="py-2 px-3 text-right line-through">~9,60 ₽</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <!-- Отдельная табличка по крышкам -->
+        <div class="p-3.5 bg-stone-50/80 dark:bg-zinc-800/50 border-t border-stone-200 dark:border-zinc-800 space-y-2 text-xs">
+          <span class="font-bold text-stone-900 dark:text-white block">Крышки флип-топ (чёрные / матово-прозрачные):</span>
+          <div class="flex items-center justify-between">
+            <span class="text-stone-600 dark:text-zinc-300">Крышка <b>d 80 мм</b> (под 250 и 300 мл)</span>
+            <div>
+              <span class="font-extrabold text-emerald-700 dark:text-emerald-400">2,35 ₽/шт.</span>
+              <span class="text-[11px] text-stone-400 line-through ml-1">~2,90 ₽</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-stone-600 dark:text-zinc-300">Крышка <b>d 90 мм</b> (под 400 мл)</span>
+            <div>
+              <span class="font-extrabold text-emerald-700 dark:text-emerald-400">2,65 ₽/шт.</span>
+              <span class="text-[11px] text-stone-400 line-through ml-1">~3,30 ₽</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Как работает сервис -->
+      <!-- Пример расчёта для кофейни «Кафе А» -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-amber-200/90 dark:border-amber-500/30 shadow-sm space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Кейс подписки</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">Экономия ~2 490 ₽/мес.</span>
+        </div>
+        <h3 class="text-sm font-extrabold text-stone-900 dark:text-white">Пример расчёта для «Кафе А»</h3>
+        <p class="text-stone-600 dark:text-zinc-300 leading-relaxed">
+          Небольшая кофейня «Кафе А» берёт в месяц <b>3 500 стаканов</b> (тариф «Стандарт»: 1 400 шт. по 250 мл, 1 200 шт. по 300 мл, 900 шт. по 400 мл) и только <b>2 200 крышек</b> (часть гостей пьёт в зале, а у бариста оставался запас с прошлой недели).
+        </p>
+        <div class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 space-y-1 text-[11px]">
+          <div class="flex justify-between">
+            <span class="text-stone-500 dark:text-zinc-400">Стаканы (3 500 шт. по тарифу «Стандарт»):</span>
+            <span class="font-bold text-stone-900 dark:text-white">24 780 ₽</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500 dark:text-zinc-400">Крышки (1 600 шт. d 80 + 600 шт. d 90):</span>
+            <span class="font-bold text-stone-900 dark:text-white">5 350 ₽</span>
+          </div>
+          <div class="flex justify-between pt-1 border-t border-stone-200 dark:border-zinc-700">
+            <span class="text-stone-500 dark:text-zinc-400">Доставка каждый понедельник (~875 стак. + 550 крыш.):</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400">0 ₽ (склад не забит)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Условия хранения и работы -->
       <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-3 text-xs">
-        <h3 class="text-sm font-extrabold text-stone-900 dark:text-white">Как устроена подписка</h3>
+        <h3 class="text-sm font-extrabold text-stone-900 dark:text-white">Почему это удобнее оптовиков</h3>
         
         <div class="flex gap-3">
           <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">1</div>
           <div>
             <p class="font-bold text-stone-900 dark:text-white">Не забиваем вашу подсобку</p>
-            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Вы получаете оптовую цену за месячный объём, а мы храним запас у себя и привозим его частями каждый понедельник.</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Цена формируется от месячного объёма, но партию мы храним у себя и привозим равными частями каждый понедельник.</p>
           </div>
         </div>
 
         <div class="flex gap-3">
           <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">2</div>
           <div>
-            <p class="font-bold text-stone-900 dark:text-white">Страховка SOS на следующий день</p>
-            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Если в четверг или пятницу пошёл наплыв гостей и стаканы кончаются, нажмите кнопку SOS — на следующий день довезём спасительную партию до понедельника.</p>
+            <p class="font-bold text-stone-900 dark:text-white">Крышки отдельно от стаканов</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Не переплачиваете за лишние крышки, если часть напитков отдаёте в зале или уже есть остатки.</p>
           </div>
         </div>
 
         <div class="flex gap-3">
           <div class="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold flex items-center justify-center shrink-0">3</div>
           <div>
-            <p class="font-bold text-stone-900 dark:text-white">Пробный пакет 500 шт.</p>
-            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Можно заказать один раз, чтобы протестировать плотность двухслойного картона и нашу пунктуальность.</p>
+            <p class="font-bold text-stone-900 dark:text-white">SOS-страховка на завтра</p>
+            <p class="text-stone-500 dark:text-zinc-400 mt-0.5">Если в конце недели случился наплыв гостей, жмите SOS — на следующий день довезём спасительную коробку до понедельника.</p>
           </div>
         </div>
       </div>
@@ -401,7 +489,7 @@
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/>
         </svg>
-        <span class="text-[11px]">Подписка</span>
+        <span class="text-[11px]">Конфигуратор</span>
       </button>
 
       <button onclick="switchTab('sos')" id="nav-sos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white font-medium transition relative">
@@ -418,28 +506,32 @@
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        <span class="text-[11px]">Тарифы</span>
+        <span class="text-[11px]">О сервисе</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ПОДПИСКИ ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАЯВКИ ==================== -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4 animate-slide-up">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление заявки</h3>
-          <p id="modalOrderSummary" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Тариф «Старт» • 1 500 шт. • 11 250 ₽</p>
+          <p id="modalOrderSummary" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Тариф «Старт» • 2 000 стак. + 1 300 крыш.</p>
         </div>
         <button onclick="closeModal('checkoutModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
+      <!-- Сводка заказа в модалке -->
+      <div id="modalOrderDetailsBox" class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 border border-stone-200/80 dark:border-zinc-700 text-xs space-y-1 text-stone-600 dark:text-zinc-300">
+      </div>
+
       <form id="checkoutForm" onsubmit="submitSubscription(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Название кофейни *</label>
-          <input type="text" id="cafeNameInput" required placeholder="Например: Кофе и Точка" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
+          <input type="text" id="cafeNameInput" required placeholder="Например: Кафе А" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
         </div>
 
         <div>
@@ -452,50 +544,53 @@
           <input type="text" id="cafeContactInput" required placeholder="+7 (999) 000-00-00 или @barista" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
         </div>
 
-        <div class="pt-2">
-          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
-            Подтвердить и отправить заявку
+        <div class="pt-1 flex gap-2">
+          <button type="button" onclick="copyOrderSummaryText()" class="py-3.5 px-3.5 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 text-stone-800 dark:text-zinc-200 font-semibold text-xs transition shrink-0" title="Скопировать текст заявки">
+            Скопировать
+          </button>
+          <button type="submit" class="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
+            Отправить заявку менеджеру
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS (НА СЛЕДУЮЩИЙ ДЕНЬ ДО КОНЦА НЕДЕЛИ) ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS ==================== -->
   <div id="sosModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
           <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 text-[11px] font-bold">
-            SOS-довоз • На следующий день
+            SOS-довоз • На завтра
           </div>
-          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white mt-1">Спасительная партия до конца недели</h3>
-          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Укажите, сколько стаканов нужно продержаться до планового понедельника</p>
+          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white mt-1">Спасительная партия до понедельника</h3>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Выберите стаканы и крышки на довоз (шаг 50 шт.)</p>
         </div>
         <button onclick="closeModal('sosModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Выбор количества стаканов для SOS-партии -->
-      <div class="space-y-2.5 bg-stone-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-stone-200/80 dark:border-zinc-800" id="sosCupsSelector">
+      <!-- Выбор количества стаканов и крышек для SOS-партии -->
+      <div class="space-y-2.5 bg-stone-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-stone-200/80 dark:border-zinc-800" id="sosItemsSelector">
         <!-- Заполняется через JS -->
       </div>
 
       <!-- Итог по SOS-довозу -->
       <div class="flex items-center justify-between px-1">
         <div>
-          <span class="text-xs text-stone-500 dark:text-zinc-400 block">Доставка: <b class="text-stone-900 dark:text-white" id="sosDeliveryDateLabel">завтра</b> (до конца недели)</span>
-          <span class="text-[11px] text-stone-400" id="sosTariffAppliedLabel">Расчёт по вашему тарифу «Старт»</span>
+          <span class="text-xs text-stone-500 dark:text-zinc-400 block">Доставка: <b class="text-stone-900 dark:text-white" id="sosDeliveryDateLabel">завтра</b></span>
+          <span class="text-[11px] text-stone-400" id="sosTariffAppliedLabel">Расчёт по тарифу «Старт»</span>
         </div>
         <div class="text-right">
           <span class="text-xs text-stone-400 block">К оплате за довоз</span>
-          <span id="sosTotalPrice" class="text-lg font-extrabold text-red-600 dark:text-red-400">2 190 ₽</span>
+          <span id="sosTotalPrice" class="text-lg font-extrabold text-red-600 dark:text-red-400">1 520 ₽</span>
         </div>
       </div>
 
       <div>
-        <input type="text" id="sosCommentInput" placeholder="Кофейня / адрес или комментарий (необязательно)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-xs focus:outline-none focus:border-red-500" />
+        <input type="text" id="sosCommentInput" placeholder="Кофейня / адрес или комментарий (например: Кафе А)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-xs focus:outline-none focus:border-red-500" />
       </div>
 
       <button onclick="submitSosOrder()" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition shadow-lg shadow-red-600/25">
@@ -534,14 +629,14 @@
       document.documentElement.classList.toggle('dark');
     }
 
-    // ==================== АКТУАЛЬНАЯ ТАРИФНАЯ СЕТКА (БЕЗ СКИДОК ЗА СРОК) ====================
-    // Цены в рублях за 1 двухслойный стакан
+    // ==================== ТАРИФЫ И РЫНОЧНЫЕ БЕНЧМАРКИ ====================
+    // Цены в рублях за 1 двухслойный стакан (определяются суммарным объёмом СТАКАНОВ)
     const PRICING_TIERS = {
       trial: {
         id: 'trial',
         name: 'Пробный пакет',
         badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
-        subtitle: 'Разовый заказ ровно на 500 шт. • Кнопка SOS недоступна',
+        subtitle: 'Разовый заказ ровно на 500 стаканов • Без SOS',
         prices: { 250: 6.20, 300: 8.00, 400: 8.70 }
       },
       start: {
@@ -550,7 +645,7 @@
         min: 1000,
         max: 2499,
         badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300',
-        subtitle: '1 000 – 2 499 шт./мес. • Доставка по понедельникам',
+        subtitle: '1 000 – 2 499 стаканов/мес. • Поставки по ПН',
         prices: { 250: 6.20, 300: 8.00, 400: 8.70 }
       },
       standard: {
@@ -559,7 +654,7 @@
         min: 2500,
         max: 4499,
         badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
-        subtitle: '2 500 – 4 499 шт./мес. • Доставка по понедельникам',
+        subtitle: '2 500 – 4 499 стаканов/мес. • Поставки по ПН',
         prices: { 250: 5.85, 300: 7.60, 400: 8.30 }
       },
       flow: {
@@ -568,9 +663,34 @@
         min: 4500,
         max: Infinity,
         badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-300',
-        subtitle: 'от 4 500 шт./мес. • Максимальная выгода',
+        subtitle: 'от 4 500 стаканов/мес. • Максимальная выгода',
         prices: { 250: 5.50, 300: 7.20, 400: 7.90 }
       }
+    };
+
+    // Цены на крышки флип-топ
+    const LIDS_CONFIG = {
+      80: {
+        diameter: 80,
+        title: 'Крышки d 80 мм',
+        compatLabel: 'под стаканы 250 и 300 мл',
+        price: 2.35,
+        marketPrice: 2.90
+      },
+      90: {
+        diameter: 90,
+        title: 'Крышки d 90 мм',
+        compatLabel: 'под стаканы 400 мл',
+        price: 2.65,
+        marketPrice: 3.30
+      }
+    };
+
+    // Средние цены мелкого опта Москвы для расчёта экономии
+    const MARKET_CUP_PRICES = {
+      250: 6.50,
+      300: 8.40,
+      400: 9.60
     };
 
     const CUP_SIZES = [
@@ -583,71 +703,84 @@
     let state = {
       mode: 'subscription', // 'subscription' | 'trial'
       quantities: {
-        250: 500,
-        300: 500,
+        250: 800,
+        300: 700,
         400: 500
       },
+      lids: {
+        80: 1000,
+        90: 300
+      },
+      lidColors: {
+        80: 'Чёрные',
+        90: 'Чёрные'
+      },
       sosQuantities: {
-        250: 100,
-        300: 100,
-        400: 100
+        250: 50,
+        300: 50,
+        400: 50
+      },
+      sosLids: {
+        80: 100,
+        90: 50
       },
       sosHistory: []
     };
 
     // Форматирование чисел и валюты
     function formatRub(num) {
-      return num.toLocaleString('ru-RU', { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' ₽';
+      return num.toLocaleString('ru-RU', {
+        minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2
+      }) + ' ₽';
     }
 
     function formatInt(num) {
       return Math.round(num).toLocaleString('ru-RU');
     }
 
-    // Определение активного тарифа по режиму и суммарному объёму
+    // Активный тариф определяется строго по суммарному объёму СТАКАНОВ
     function getActiveTier() {
       if (state.mode === 'trial') {
         return PRICING_TIERS.trial;
       }
-      const total = getTotalQty();
+      const total = getTotalCupsQty();
       if (total >= 4500) return PRICING_TIERS.flow;
       if (total >= 2500) return PRICING_TIERS.standard;
       return PRICING_TIERS.start;
     }
 
-    function getTotalQty() {
+    function getTotalCupsQty() {
       return state.quantities[250] + state.quantities[300] + state.quantities[400];
     }
 
-    // ==================== ПЕРЕКЛЮЧЕНИЕ РЕЖИМА (ПОДПИСКА / ПРОБНЫЙ 500) ====================
+    function getTotalLidsQty() {
+      return state.lids[80] + state.lids[90];
+    }
+
+    // Соответствующее количество стаканов под каждый диаметр крышек
+    function getMatchingCupsForLid(diameter) {
+      if (diameter === 80) {
+        return state.quantities[250] + state.quantities[300];
+      }
+      return state.quantities[400];
+    }
+
+    // ==================== УПРАВЛЕНИЕ РЕЖИМОМ И КОЛИЧЕСТВОМ ====================
     function setOrderMode(mode) {
       state.mode = mode;
       if (mode === 'trial') {
-        // Фиксируем 500 шт. для пробного заказа (200 + 200 + 100)
         state.quantities = { 250: 200, 300: 200, 400: 100 };
-      } else if (getTotalQty() < 1000) {
-        state.quantities = { 250: 500, 300: 500, 400: 500 };
+        state.lids = { 80: 400, 90: 100 };
+      } else if (getTotalCupsQty() < 1000) {
+        state.quantities = { 250: 800, 300: 700, 400: 500 };
+        state.lids = { 80: 1000, 90: 300 };
       }
       renderAll();
     }
 
-    // Изменение количества стаканов в основном калькуляторе
-    function changeQty(size, delta) {
-      if (state.mode === 'trial') {
-        // В пробном режиме сохраняем сумму 500 шт., перераспределяя или ограничивая
-        const currentTotal = getTotalQty();
-        const nextVal = state.quantities[size] + delta;
-        if (nextVal < 0 || nextVal > 500) return;
-        if (delta > 0 && currentTotal >= 500) {
-          showToast('Пробный пакет — ровно 500 шт.', 'Уменьшите другой объём, чтобы добавить этот размер.');
-          return;
-        }
-        state.quantities[size] = nextVal;
-      } else {
-        const nextVal = Math.max(0, state.quantities[size] + delta);
-        state.quantities[size] = nextVal;
-      }
-      renderAll();
+    function applyTrialPreset() {
+      setOrderMode('trial');
     }
 
     function applyPreset(q250, q300, q400) {
@@ -656,14 +789,54 @@
       renderAll();
     }
 
-    // ==================== ОТРИСОВКА КАЛЬКУЛЯТОРА И ИНТЕРФЕЙСА ====================
+    function changeCupQty(size, delta) {
+      if (state.mode === 'trial') {
+        const currentTotal = getTotalCupsQty();
+        const nextVal = state.quantities[size] + delta;
+        if (nextVal < 0 || nextVal > 500) return;
+        if (delta > 0 && currentTotal >= 500) {
+          showToast('Пробный пакет — ровно 500 стаканов', 'Уменьшите другой объём, чтобы добавить этот размер.');
+          return;
+        }
+        state.quantities[size] = nextVal;
+      } else {
+        state.quantities[size] = Math.max(0, state.quantities[size] + delta);
+      }
+      renderAll();
+    }
+
+    function changeLidQty(diameter, delta) {
+      state.lids[diameter] = Math.max(0, state.lids[diameter] + delta);
+      renderAll();
+    }
+
+    function setLidQuickAction(diameter, action) {
+      const matchingCups = getMatchingCupsForLid(diameter);
+      if (action === 'zero') {
+        state.lids[diameter] = 0;
+      } else if (action === 'half') {
+        // 50% от соответствующих стаканов с округлением до 50 шт.
+        state.lids[diameter] = Math.round((matchingCups * 0.5) / 50) * 50;
+      } else if (action === 'match') {
+        state.lids[diameter] = matchingCups;
+      }
+      renderAll();
+    }
+
+    function setLidColor(diameter, colorName) {
+      state.lidColors[diameter] = colorName;
+      renderAll();
+    }
+
+    // ==================== ОТРИСОВКА ВСЕГО ИНТЕРФЕЙСА ====================
     function renderAll() {
       const tier = getActiveTier();
-      const totalQty = getTotalQty();
+      const totalCups = getTotalCupsQty();
+      const totalLids = getTotalLidsQty();
       const isTrial = state.mode === 'trial';
-      const step = isTrial ? 50 : 100;
+      const cupStep = isTrial ? 50 : 100;
 
-      // Кнопки переключения режима
+      // Кнопки режима
       const subBtn = document.getElementById('modeSubBtn');
       const trialBtn = document.getElementById('modeTrialBtn');
       if (isTrial) {
@@ -679,9 +852,9 @@
       tierBadge.textContent = tier.name;
       tierBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${tier.badgeClass}`;
       document.getElementById('tierSubtitle').textContent = tier.subtitle;
-      document.getElementById('totalQtyDisplay').textContent = `${formatInt(totalQty)} шт.`;
+      document.getElementById('totalQtyDisplay').textContent = `${formatInt(totalCups)} шт.`;
 
-      // Прогресс-бар до следующего тарифа
+      // Прогресс-бар тарифов и валидация минимума
       const progressWrapper = document.getElementById('tierProgressWrapper');
       const modeNotice = document.getElementById('modeNotice');
       const checkoutBtn = document.getElementById('openCheckoutBtn');
@@ -689,20 +862,20 @@
       if (isTrial) {
         progressWrapper.classList.add('hidden');
         modeNotice.classList.remove('hidden');
-        if (totalQty === 500) {
-          modeNotice.innerHTML = '<b>Пробный пакет собран (500 из 500 шт.).</b> Разовый заказ по цене тарифа «Старт». Кнопка SOS в пробном пакете отключена.';
+        if (totalCups === 500) {
+          modeNotice.innerHTML = '<b>Пробный пакет собран (500 из 500 стаканов).</b> Крышки ниже можно выбрать в любом количестве. Кнопка SOS отключена.';
           checkoutBtn.disabled = false;
           checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         } else {
-          modeNotice.innerHTML = `Выбрано <b>${totalQty} из 500 шт.</b> Добавьте ещё <b>${500 - totalQty} шт.</b> для оформления пробного пакета.`;
+          modeNotice.innerHTML = `Выбрано <b>${totalCups} из 500 стаканов.</b> Добавьте ещё <b>${500 - totalCups} шт.</b> для оформления пробного пакета.`;
           checkoutBtn.disabled = true;
           checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
         }
       } else {
         progressWrapper.classList.remove('hidden');
-        if (totalQty < 1000) {
+        if (totalCups < 1000) {
           modeNotice.classList.remove('hidden');
-          modeNotice.innerHTML = `Минимальный объём регулярной подписки — <b>1 000 шт./мес.</b> Добавьте ещё <b>${1000 - totalQty} шт.</b> или выберите «Пробный 500 шт.»`;
+          modeNotice.innerHTML = `Минимальный объём регулярной подписки — <b>1 000 стаканов/мес.</b> Добавьте ещё <b>${1000 - totalCups} шт.</b> или выберите «Пробный · 500 шт.»`;
           checkoutBtn.disabled = true;
           checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
         } else {
@@ -711,19 +884,18 @@
           checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         }
 
-        // Расчёт прогресса
         const nextHint = document.getElementById('tierNextHint');
         const progressPct = document.getElementById('tierProgressPct');
         const progressBar = document.getElementById('tierProgressBar');
 
-        if (totalQty < 2500) {
-          const pct = Math.min(100, Math.round((totalQty / 2500) * 100));
-          nextHint.textContent = `Ещё ${formatInt(2500 - totalQty)} шт. до тарифа «Стандарт» (дешевле на 0,35–0,40 ₽/шт.)`;
+        if (totalCups < 2500) {
+          const pct = Math.min(100, Math.round((totalCups / 2500) * 100));
+          nextHint.textContent = `Ещё ${formatInt(2500 - totalCups)} стак. до тарифа «Стандарт»`;
           progressPct.textContent = `${pct}%`;
           progressBar.style.width = `${pct}%`;
-        } else if (totalQty < 4500) {
-          const pct = Math.min(100, Math.round(((totalQty - 2500) / 2000) * 100));
-          nextHint.textContent = `Ещё ${formatInt(4500 - totalQty)} шт. до максимального тарифа «Поток»`;
+        } else if (totalCups < 4500) {
+          const pct = Math.min(100, Math.round(((totalCups - 2500) / 2000) * 100));
+          nextHint.textContent = `Ещё ${formatInt(4500 - totalCups)} стак. до тарифа «Поток»`;
           progressPct.textContent = `${pct}%`;
           progressBar.style.width = `${pct}%`;
         } else {
@@ -733,7 +905,7 @@
         }
       }
 
-      // Отрисовка карточек стаканчиков
+      // 1. Отрисовка карточек стаканов (строго без подписей напитков)
       const cupsContainer = document.getElementById('cupsContainer');
       cupsContainer.innerHTML = CUP_SIZES.map(cup => {
         const qty = state.quantities[cup.size];
@@ -754,16 +926,15 @@
               </p>
             </div>
 
-            <!-- Степпер количества -->
             <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-zinc-800 p-1 rounded-xl shrink-0">
-              <button onclick="changeQty(${cup.size}, -${step})" aria-label="Уменьшить" class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-700 text-stone-800 dark:text-white font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+              <button onclick="changeCupQty(${cup.size}, -${cupStep})" aria-label="Уменьшить" class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-700 text-stone-800 dark:text-white font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
                 −
               </button>
               <div class="w-16 text-center">
                 <span class="text-sm font-extrabold text-stone-900 dark:text-white block leading-tight">${formatInt(qty)}</span>
                 <span class="text-[10px] text-stone-400 block leading-none">шт.</span>
               </div>
-              <button onclick="changeQty(${cup.size}, ${step})" aria-label="Увеличить" class="w-9 h-9 rounded-lg bg-stone-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+              <button onclick="changeCupQty(${cup.size}, ${cupStep})" aria-label="Увеличить" class="w-9 h-9 rounded-lg bg-stone-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
                 +
               </button>
             </div>
@@ -771,20 +942,121 @@
         `;
       }).join('');
 
-      // Итоговая сумма
-      let totalSum = 0;
+      // 2. Отрисовка раздельного блока крышек (d 80 мм и d 90 мм)
+      const lidsContainer = document.getElementById('lidsContainer');
+      lidsContainer.innerHTML = [80, 90].map(diam => {
+        const cfg = LIDS_CONFIG[diam];
+        const qty = state.lids[diam];
+        const selectedColor = state.lidColors[diam];
+        const matchingCups = getMatchingCupsForLid(diam);
+        const rowSum = qty * cfg.price;
+        const isExcess = qty > matchingCups;
+
+        return `
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold text-stone-900 dark:text-white">${cfg.title}</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    ${formatRub(cfg.price)} / шт.
+                  </span>
+                </div>
+                <span class="text-[11px] text-stone-400 block mt-0.5">${cfg.compatLabel} (стаканов: ${formatInt(matchingCups)} шт.)</span>
+              </div>
+
+              <!-- Степпер крышек (шаг 50 шт.) -->
+              <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-zinc-800 p-1 rounded-xl shrink-0">
+                <button onclick="changeLidQty(${diam}, -50)" aria-label="Уменьшить крышки" class="w-8 h-8 rounded-lg bg-white dark:bg-zinc-700 text-stone-800 dark:text-white font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+                  −
+                </button>
+                <div class="w-15 text-center px-1">
+                  <span class="text-sm font-extrabold text-stone-900 dark:text-white block leading-tight">${formatInt(qty)}</span>
+                  <span class="text-[10px] text-stone-400 block leading-none">шт.</span>
+                </div>
+                <button onclick="changeLidQty(${diam}, 50)" aria-label="Увеличить крышки" class="w-8 h-8 rounded-lg bg-stone-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Выбор цвета крышек и быстрые кнопки (0 / 50% / = стаканам) -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100 dark:border-zinc-800 flex-wrap">
+              <!-- Переключатель цвета -->
+              <div class="flex items-center gap-1 bg-stone-100 dark:bg-zinc-800 p-0.5 rounded-lg text-[11px]">
+                <button type="button" onclick="setLidColor(${diam}, 'Чёрные')" class="px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 ${selectedColor === 'Чёрные' ? 'bg-white dark:bg-zinc-700 text-stone-900 dark:text-white shadow-2xs' : 'text-stone-500 dark:text-zinc-400'}">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-stone-400 inline-block"></span>
+                  Чёрные
+                </button>
+                <button type="button" onclick="setLidColor(${diam}, 'Матово-прозрачные')" class="px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 ${selectedColor === 'Матово-прозрачные' ? 'bg-white dark:bg-zinc-700 text-stone-900 dark:text-white shadow-2xs' : 'text-stone-500 dark:text-zinc-400'}">
+                  <span class="w-2.5 h-2.5 rounded-full bg-stone-200 border border-stone-400 inline-block"></span>
+                  Матовые
+                </button>
+              </div>
+
+              <!-- Быстрые кнопки в 1 клик -->
+              <div class="flex items-center gap-1 text-[11px]">
+                <button type="button" onclick="setLidQuickAction(${diam}, 'zero')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 font-semibold text-stone-600 dark:text-zinc-300 transition">
+                  0
+                </button>
+                <button type="button" onclick="setLidQuickAction(${diam}, 'half')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 font-semibold text-stone-600 dark:text-zinc-300 transition">
+                  50%
+                </button>
+                <button type="button" onclick="setLidQuickAction(${diam}, 'match')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 hover:bg-amber-200 dark:hover:bg-amber-500/30 font-bold text-amber-800 dark:text-amber-300 transition">
+                  = стаканам
+                </button>
+              </div>
+            </div>
+
+            <!-- Сумма по позиции и мягкая валидация -->
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-stone-400">Сумма по позиции:</span>
+              <span class="font-bold text-stone-900 dark:text-white">${qty > 0 ? formatRub(rowSum) : '0 ₽'}</span>
+            </div>
+
+            ${isExcess ? `
+              <div class="rounded-xl px-2.5 py-1.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <span>⚠️</span>
+                <span>Крышек d ${diam} мм (${formatInt(qty)} шт.) больше, чем стаканов этого диаметра (${formatInt(matchingCups)} шт.). Проверьте, если это не запас под остатки.</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // 3. Подсчёт итогов и экономии vs мелкий опт Москвы
+      let cupsSum = 0;
+      let marketCupsSum = 0;
       CUP_SIZES.forEach(c => {
-        totalSum += state.quantities[c.size] * tier.prices[c.size];
+        cupsSum += state.quantities[c.size] * tier.prices[c.size];
+        marketCupsSum += state.quantities[c.size] * MARKET_CUP_PRICES[c.size];
       });
-      const avgPrice = totalQty > 0 ? totalSum / totalQty : 0;
 
+      const lidsSum = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
+      const marketLidsSum = (state.lids[80] * LIDS_CONFIG[80].marketPrice) + (state.lids[90] * LIDS_CONFIG[90].marketPrice);
+
+      const totalOrderSum = cupsSum + lidsSum;
+      const cupsSavings = Math.max(0, marketCupsSum - cupsSum);
+      const lidsSavings = Math.max(0, marketLidsSum - lidsSum);
+      const totalSavings = cupsSavings + lidsSavings;
+
+      // Обновляем карточку выгоды
+      document.getElementById('monthlySavingsDisplay').textContent = `+${formatRub(totalSavings)}`;
+      document.getElementById('savingsBreakdownText').textContent = totalLids > 0
+        ? `Стаканы: +${formatRub(cupsSavings)} • Крышки: +${formatRub(lidsSavings)}`
+        : `Выгода на стаканах по тарифу «${tier.name}»`;
+
+      // Обновляем чёрную итоговую карточку
       document.getElementById('summaryPeriodLabel').textContent = isTrial
-        ? 'Разовый пробный заказ (500 шт.)'
+        ? 'Разовый пробный заказ'
         : 'Итого за месяц (ровная цена)';
-      document.getElementById('totalPriceDisplay').textContent = formatRub(totalSum);
-      document.getElementById('avgPriceDisplay').textContent = totalQty > 0 ? `${formatRub(avgPrice)} / шт.` : '—';
+      document.getElementById('totalPriceDisplay').textContent = formatRub(totalOrderSum);
+      document.getElementById('totalCompositionSub').textContent =
+        `Стаканы: ${formatRub(cupsSum)} • Крышки: ${formatRub(lidsSum)}`;
+      document.getElementById('totalItemsBadge').textContent =
+        `${formatInt(totalCups)} стак. + ${formatInt(totalLids)} крыш.`;
 
-      // Блок расписания по понедельникам
+      // Расписание поставок по понедельникам
       const weeklyScheduleBox = document.getElementById('weeklyScheduleBox');
       if (isTrial) {
         weeklyScheduleBox.innerHTML = `
@@ -793,14 +1065,15 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-white">Разовая доставка всей партии (500 шт.)</p>
-              <p class="text-[11px] text-stone-300 mt-0.5">Привезём в ближайший понедельник или по согласованию</p>
+              <p class="text-xs font-semibold text-white">Разовая доставка всей партии</p>
+              <p class="text-[11px] text-stone-300 mt-0.5">${formatInt(totalCups)} стак. и ${formatInt(totalLids)} крыш. в ближайший ПН</p>
             </div>
           </div>
-          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">Бесплатно</span>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">0 ₽</span>
         `;
       } else {
-        const weeklyQty = Math.round(totalQty / 4);
+        const weeklyCups = Math.round(totalCups / 4);
+        const weeklyLids = Math.round(totalLids / 4);
         weeklyScheduleBox.innerHTML = `
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
@@ -809,44 +1082,59 @@
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-white">Поставка каждый понедельник</p>
-              <p class="text-[11px] text-stone-300 mt-0.5">~${formatInt(weeklyQty)} шт./нед. • Запас хранится на нашем складе</p>
+              <p class="text-xs font-semibold text-white">4 поставки в месяц — каждый ПН</p>
+              <p class="text-[11px] text-stone-300 mt-0.5">~${formatInt(weeklyCups)} стак. + ~${formatInt(weeklyLids)} крыш. / нед.</p>
             </div>
           </div>
           <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 shrink-0">0 ₽ доставка</span>
         `;
       }
 
-      // Пресеты скрываем в пробном режиме
-      document.getElementById('presetsBlock').style.display = isTrial ? 'none' : 'flex';
-
-      // Обновляем вкладку SOS в соответствии с текущим тарифом
-      updateSosTabState(tier, totalQty, isTrial);
+      // Обновляем вкладку «Поставка и SOS»
+      updateSosTabState(tier, totalCups, totalLids, isTrial);
     }
 
-    // ==================== ОБНОВЛЕНИЕ ВКЛАДКИ SOS ====================
-    function updateSosTabState(tier, totalQty, isTrial) {
+    // ==================== ОБНОВЛЕНИЕ ВКЛАДКИ «ПОСТАВКА И SOS» ====================
+    function updateSosTabState(tier, totalCups, totalLids, isTrial) {
       const activeSubTitle = document.getElementById('activeSubTitle');
       const sosEligibilityBadge = document.getElementById('sosEligibilityBadge');
-      const sosWeeklyNorm = document.getElementById('sosWeeklyNorm');
+      const weeklyBoxBreakdown = document.getElementById('weeklyBoxBreakdown');
       const sosTrialLockAlert = document.getElementById('sosTrialLockAlert');
       const sosMainBtn = document.getElementById('sosMainBtn');
       const sosCurrentModeLabel = document.getElementById('sosCurrentModeLabel');
 
       activeSubTitle.textContent = isTrial
-        ? 'Пробный пакет • 500 шт. (разовый)'
-        : `Тариф «${tier.name}» • ${formatInt(totalQty)} шт./мес.`;
+        ? 'Пробный пакет • 500 стаканов (разовый)'
+        : `Тариф «${tier.name}» • ${formatInt(totalCups)} стак./мес.`;
 
-      sosWeeklyNorm.textContent = isTrial
-        ? 'Разовая поставка 500 шт.'
-        : `~${formatInt(Math.round(totalQty / 4))} стаканов / нед.`;
+      sosCurrentModeLabel.textContent = isTrial ? 'Пробный · 500 шт.' : `Подписка «${tier.name}»`;
 
-      sosCurrentModeLabel.textContent = isTrial ? 'Пробный пакет (500 шт.)' : `Подписка «${tier.name}»`;
+      // Еженедельная коробка (деление на 4 недели)
+      const div = isTrial ? 1 : 4;
+      const w250 = Math.round(state.quantities[250] / div);
+      const w300 = Math.round(state.quantities[300] / div);
+      const w400 = Math.round(state.quantities[400] / div);
+      const wLid80 = Math.round(state.lids[80] / div);
+      const wLid90 = Math.round(state.lids[90] / div);
+
+      weeklyBoxBreakdown.innerHTML = `
+        <div class="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-700/70">
+          <span class="text-[10px] text-stone-400 block">Стаканы (${isTrial ? 'разово' : 'в неделю'}):</span>
+          <span class="font-bold text-stone-900 dark:text-white block mt-0.5">
+            250 мл: ${w250} • 300 мл: ${w300} • 400 мл: ${w400}
+          </span>
+        </div>
+        <div class="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-700/70">
+          <span class="text-[10px] text-stone-400 block">Крышки (${isTrial ? 'разово' : 'в неделю'}):</span>
+          <span class="font-bold text-stone-900 dark:text-white block mt-0.5">
+            d 80: ${wLid80} шт. • d 90: ${wLid90} шт.
+          </span>
+        </div>
+      `;
 
       if (isTrial) {
-        // На пробном пакете кнопка SOS заблокирована
         sosEligibilityBadge.textContent = 'Недоступно на пробном';
-        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-600 dark:bg-zinc-800 dark:text-zinc-400';
+        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-600 dark:bg-zinc-800 dark:text-zinc-400 shrink-0';
         
         sosTrialLockAlert.classList.remove('hidden');
         sosMainBtn.disabled = true;
@@ -856,16 +1144,15 @@
           <span>SOS недоступен на пробном пакете</span>
         `;
       } else {
-        // На любой регулярной подписке кнопка SOS активна
         sosEligibilityBadge.textContent = 'SOS активен';
-        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300';
+        sosEligibilityBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0';
         
         sosTrialLockAlert.classList.add('hidden');
         sosMainBtn.disabled = false;
         sosMainBtn.className = 'relative z-10 w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25';
         sosMainBtn.innerHTML = `
           <span class="px-2 py-0.5 rounded bg-white text-red-600 text-xs font-black tracking-wide">SOS</span>
-          <span>Довезти стаканы завтра до конца недели</span>
+          <span>SOS — спасительный довоз на завтра</span>
         `;
       }
     }
@@ -884,15 +1171,41 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== МОДАЛЬНОЕ ОКНО ОФОРМЛЕНИЯ ПОДПИСКИ ====================
-    function openCheckoutModal() {
+    // ==================== ОФОРМЛЕНИЕ ПОДПИСКИ И КОПИРОВАНИЕ ====================
+    function buildOrderSummaryLines() {
       const tier = getActiveTier();
-      const totalQty = getTotalQty();
-      let totalSum = 0;
-      CUP_SIZES.forEach(c => totalSum += state.quantities[c.size] * tier.prices[c.size]);
+      const totalCups = getTotalCupsQty();
+      const totalLids = getTotalLidsQty();
 
+      let cupsSum = 0;
+      CUP_SIZES.forEach(c => cupsSum += state.quantities[c.size] * tier.prices[c.size]);
+      const lidsSum = (state.lids[80] * LIDS_CONFIG[80].price) + (state.lids[90] * LIDS_CONFIG[90].price);
+      const totalSum = cupsSum + lidsSum;
+
+      return {
+        tier,
+        totalCups,
+        totalLids,
+        cupsSum,
+        lidsSum,
+        totalSum,
+        lines: [
+          `Тариф: ${tier.name} (${state.mode === 'trial' ? 'пробный 1 раз' : 'подписка, ПН'})`,
+          `Стаканы (${formatInt(totalCups)} шт.): 250 мл — ${state.quantities[250]}, 300 мл — ${state.quantities[300]}, 400 мл — ${state.quantities[400]} (${formatRub(cupsSum)})`,
+          `Крышки (${formatInt(totalLids)} шт.): d 80 (${state.lidColors[80]}) — ${state.lids[80]}, d 90 (${state.lidColors[90]}) — ${state.lids[90]} (${formatRub(lidsSum)})`,
+          `Итого: ${formatRub(totalSum)}`
+        ]
+      };
+    }
+
+    function openCheckoutModal() {
+      const info = buildOrderSummaryLines();
       document.getElementById('modalOrderSummary').textContent =
-        `${tier.name} • ${formatInt(totalQty)} шт. • ${formatRub(totalSum)}`;
+        `${info.tier.name} • ${formatInt(info.totalCups)} стак. + ${formatInt(info.totalLids)} крыш. • ${formatRub(info.totalSum)}`;
+
+      document.getElementById('modalOrderDetailsBox').innerHTML = info.lines
+        .map(line => `<div>${line}</div>`)
+        .join('');
 
       const modal = document.getElementById('checkoutModal');
       modal.classList.remove('hidden');
@@ -905,21 +1218,50 @@
       modal.classList.remove('flex');
     }
 
+    function copyOrderSummaryText() {
+      const info = buildOrderSummaryLines();
+      const cafeName = document.getElementById('cafeNameInput').value.trim() || 'Кафе А';
+      const address = document.getElementById('cafeAddressInput').value.trim();
+      const contact = document.getElementById('cafeContactInput').value.trim();
+
+      const textToCopy = [
+        `Заявка «везу стакан» — ${cafeName}`,
+        ...info.lines,
+        address ? `Адрес: ${address}` : '',
+        contact ? `Контакт: ${contact}` : ''
+      ].filter(Boolean).join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Заявка скопирована', 'Можете вставить текст в чат с менеджером.');
+      } catch (err) {
+        showToast('Не удалось скопировать', 'Отправьте заявку кнопкой рядом.');
+      }
+      document.body.removeChild(textarea);
+    }
+
     function submitSubscription(e) {
       e.preventDefault();
-      const tier = getActiveTier();
-      const totalQty = getTotalQty();
-      let totalSum = 0;
-      CUP_SIZES.forEach(c => totalSum += state.quantities[c.size] * tier.prices[c.size]);
+      const info = buildOrderSummaryLines();
 
       const payload = {
         type: 'subscription_order',
         mode: state.mode,
-        tier: tier.name,
-        quantities: state.quantities,
-        prices_per_cup: tier.prices,
-        total_qty: totalQty,
-        total_sum: Number(totalSum.toFixed(2)),
+        tier: info.tier.name,
+        cups: state.quantities,
+        lids: {
+          d80: { qty: state.lids[80], color: state.lidColors[80], price: LIDS_CONFIG[80].price },
+          d90: { qty: state.lids[90], color: state.lidColors[90], price: LIDS_CONFIG[90].price }
+        },
+        total_cups: info.totalCups,
+        total_lids: info.totalLids,
+        total_sum: Number(info.totalSum.toFixed(2)),
         cafe_name: document.getElementById('cafeNameInput').value.trim(),
         address: document.getElementById('cafeAddressInput').value.trim(),
         contact: document.getElementById('cafeContactInput').value.trim()
@@ -937,24 +1279,21 @@
 
       showToast(
         'Заявка на поставку отправлена!',
-        `${payload.cafe_name}: ${tier.name} (${formatInt(totalQty)} шт. на ${formatRub(totalSum)}). Свяжемся с вами в ближайшее время.`
+        `${payload.cafe_name}: ${info.tier.name} (${formatInt(info.totalCups)} стак. + ${formatInt(info.totalLids)} крыш. на ${formatRub(info.totalSum)}).`
       );
     }
 
-    // ==================== МОДАЛЬНОЕ ОКНО SOS (НА СЛЕДУЮЩИЙ ДЕНЬ ДО КОНЦА НЕДЕЛИ) ====================
+    // ==================== МОДАЛЬНОЕ ОКНО SOS ====================
     function openSosModal() {
       if (state.mode === 'trial') return;
 
-      // По умолчанию предлагаем спасительную партию ~25-30% от недельной нормы по каждому выбранному объёму
-      CUP_SIZES.forEach(c => {
-        const weekly = Math.round(state.quantities[c.size] / 4);
-        state.sosQuantities[c.size] = weekly > 0 ? Math.max(50, Math.round(weekly / 2 / 50) * 50) : 0;
-      });
-      if (state.sosQuantities[250] + state.sosQuantities[300] + state.sosQuantities[400] === 0) {
-        state.sosQuantities = { 250: 100, 300: 100, 400: 0 };
-      }
+      // По умолчанию 150 стаканов (50 + 50 + 50) и крышки
+      state.sosQuantities = { 250: 50, 300: 50, 400: 50 };
+      state.sosLids = {
+        80: state.lids[80] > 0 ? 100 : 0,
+        90: state.lids[90] > 0 ? 50 : 0
+      };
 
-      // Вычисляем дату завтрашнего дня для наглядности
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       const tomorrowStr = tomorrow.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
@@ -966,67 +1305,102 @@
       modal.classList.add('flex');
     }
 
-    function changeSosQty(size, delta) {
+    function changeSosCupQty(size, delta) {
       state.sosQuantities[size] = Math.max(0, state.sosQuantities[size] + delta);
+      renderSosModal();
+    }
+
+    function changeSosLidQty(diam, delta) {
+      state.sosLids[diam] = Math.max(0, state.sosLids[diam] + delta);
       renderSosModal();
     }
 
     function renderSosModal() {
       const tier = getActiveTier();
-      document.getElementById('sosTariffAppliedLabel').textContent = `Расчёт по вашему тарифу «${tier.name}»`;
+      document.getElementById('sosTariffAppliedLabel').textContent = `Расчёт по тарифу «${tier.name}»`;
 
-      const container = document.getElementById('sosCupsSelector');
-      container.innerHTML = CUP_SIZES.map(cup => {
+      const container = document.getElementById('sosItemsSelector');
+      const cupsHtml = CUP_SIZES.map(cup => {
         const qty = state.sosQuantities[cup.size];
         const price = tier.prices[cup.size];
         return `
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-bold text-stone-900 dark:text-white">${cup.label}</span>
-              <span class="text-[11px] text-stone-500 dark:text-zinc-400 ml-1.5">${formatRub(price)}/шт.</span>
+              <span class="text-xs font-bold text-stone-900 dark:text-white">Стакан ${cup.label}</span>
+              <span class="text-[11px] text-stone-500 dark:text-zinc-400 ml-1">${formatRub(price)}/шт.</span>
             </div>
             <div class="flex items-center gap-1.5 bg-white dark:bg-zinc-900 p-1 rounded-xl border border-stone-200 dark:border-zinc-700">
-              <button type="button" onclick="changeSosQty(${cup.size}, -50)" class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-zinc-800 font-bold text-sm flex items-center justify-center">−</button>
+              <button type="button" onclick="changeSosCupQty(${cup.size}, -50)" class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-zinc-800 font-bold text-sm flex items-center justify-center">−</button>
               <span class="w-14 text-center text-xs font-extrabold">${qty} шт.</span>
-              <button type="button" onclick="changeSosQty(${cup.size}, 50)" class="w-7 h-7 rounded-lg bg-red-600 text-white font-bold text-sm flex items-center justify-center">+</button>
+              <button type="button" onclick="changeSosCupQty(${cup.size}, 50)" class="w-7 h-7 rounded-lg bg-red-600 text-white font-bold text-sm flex items-center justify-center">+</button>
             </div>
           </div>
         `;
       }).join('');
 
+      const lidsHtml = [80, 90].map(diam => {
+        const cfg = LIDS_CONFIG[diam];
+        const qty = state.sosLids[diam];
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-stone-900 dark:text-white">Крышка d ${diam} мм</span>
+              <span class="text-[11px] text-stone-500 dark:text-zinc-400 ml-1">${formatRub(cfg.price)}/шт.</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white dark:bg-zinc-900 p-1 rounded-xl border border-stone-200 dark:border-zinc-700">
+              <button type="button" onclick="changeSosLidQty(${diam}, -50)" class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-zinc-800 font-bold text-sm flex items-center justify-center">−</button>
+              <span class="w-14 text-center text-xs font-extrabold">${qty} шт.</span>
+              <button type="button" onclick="changeSosLidQty(${diam}, 50)" class="w-7 h-7 rounded-lg bg-red-600 text-white font-bold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-2">${cupsHtml}</div>
+        <div class="border-t border-stone-200/80 dark:border-zinc-700 pt-2.5 space-y-2">${lidsHtml}</div>
+      `;
+
       let sosSum = 0;
       CUP_SIZES.forEach(c => sosSum += state.sosQuantities[c.size] * tier.prices[c.size]);
+      sosSum += (state.sosLids[80] * LIDS_CONFIG[80].price) + (state.sosLids[90] * LIDS_CONFIG[90].price);
+
       document.getElementById('sosTotalPrice').textContent = formatRub(sosSum);
     }
 
     function submitSosOrder() {
-      const totalSosQty = state.sosQuantities[250] + state.sosQuantities[300] + state.sosQuantities[400];
-      if (totalSosQty <= 0) {
-        showToast('Выберите количество стаканов', 'Укажите хотя бы 50 стаканов для спасительной партии до понедельника.');
+      const totalSosCups = state.sosQuantities[250] + state.sosQuantities[300] + state.sosQuantities[400];
+      const totalSosLids = state.sosLids[80] + state.sosLids[90];
+
+      if (totalSosCups + totalSosLids <= 0) {
+        showToast('Выберите позиции для довоза', 'Укажите хотя бы 50 стаканов или крышек для SOS-доставки на завтра.');
         return;
       }
 
       const tier = getActiveTier();
       let sosSum = 0;
       CUP_SIZES.forEach(c => sosSum += state.sosQuantities[c.size] * tier.prices[c.size]);
+      sosSum += (state.sosLids[80] * LIDS_CONFIG[80].price) + (state.sosLids[90] * LIDS_CONFIG[90].price);
       const comment = document.getElementById('sosCommentInput').value.trim();
 
       const sosPayload = {
         type: 'sos_delivery_next_day',
-        delivery_schedule: 'На следующий день (спасительная партия до понедельника)',
+        delivery_schedule: 'На завтра (спасительная партия до понедельника)',
         tier: tier.name,
-        quantities: state.sosQuantities,
-        total_qty: totalSosQty,
+        cups: state.sosQuantities,
+        lids: state.sosLids,
+        total_cups: totalSosCups,
+        total_lids: totalSosLids,
         total_sum: Number(sosSum.toFixed(2)),
         comment
       };
 
-      // Сохраняем в локальную историю на экране
       state.sosHistory.unshift({
         time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
-        qty: totalSosQty,
+        cups: totalSosCups,
+        lids: totalSosLids,
         sum: sosSum,
-        details: `250 мл: ${state.sosQuantities[250]} • 300 мл: ${state.sosQuantities[300]} • 400 мл: ${state.sosQuantities[400]}`
+        details: `Стаканы: ${totalSosCups} шт. • Крышки: ${totalSosLids} шт.`
       });
       renderSosHistory();
 
@@ -1042,7 +1416,7 @@
 
       showToast(
         'SOS-довоз оформлен на завтра!',
-        `Привезём ${formatInt(totalSosQty)} стаканов на следующий день (${formatRub(sosSum)}), чтобы хватило до конца недели.`
+        `Привезём ${formatInt(totalSosCups)} стак. и ${formatInt(totalSosLids)} крыш. (${formatRub(sosSum)}), чтобы хватило до понедельника.`
       );
     }
 
@@ -1057,7 +1431,7 @@
       list.innerHTML = state.sosHistory.map(item => `
         <div class="p-3 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/50 text-xs flex items-center justify-between gap-2">
           <div>
-            <span class="font-bold text-stone-900 dark:text-white block">Довоз завтра • ${formatInt(item.qty)} шт.</span>
+            <span class="font-bold text-stone-900 dark:text-white block">Довоз завтра • ${formatInt(item.cups)} стак. + ${formatInt(item.lids)} крыш.</span>
             <span class="text-[11px] text-stone-500 dark:text-zinc-400">${item.details}</span>
           </div>
           <div class="text-right shrink-0">
@@ -1081,7 +1455,6 @@
       }, 4500);
     }
 
-    // Первый рендер при загрузке страницы
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
     });
