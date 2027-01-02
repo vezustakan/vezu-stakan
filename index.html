@@ -111,7 +111,7 @@
 
     <!-- ==================== ВКЛАДКА 1: КОНФИГУРАТОР ==================== -->
     <section id="tab-calc" class="space-y-4">
-      
+
       <!-- Переключатель режима: Регулярная подписка / Пробный пакет 500 шт. -->
       <div class="bg-stone-200/70 dark:bg-zinc-900 p-1 rounded-2xl grid grid-cols-2 gap-1 border border-stone-200 dark:border-zinc-800">
         <button id="modeSubBtn" onclick="setOrderMode('subscription')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-sm">
@@ -245,7 +245,7 @@
 
         <!-- Кнопка оформления заявки -->
         <button id="openCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
-          <span>Оформить заказ</span>
+          <span>Оставить заявку</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path d="M5 12h14m-7-7 7 7-7 7"/>
           </svg>
@@ -295,7 +295,7 @@
           <div>
             <h3 class="text-base font-extrabold text-stone-900 dark:text-white">Заканчиваются стаканы или крышки до понедельника?</h3>
             <p class="text-xs text-stone-600 dark:text-zinc-300 mt-1 leading-relaxed">
-              Нажмите <b>SOS</b> — мы соберём спасительную партию до конца недели и <b>привезём её уже завтра</b> по ценам вашего активного тарифа.
+              Нажмите <b>SOS</b> — мы соберём спасительную партию до конца недели, <b>привезём её уже завтра</b> по ценам вашего активного тарифа (оплата наличными при получении).
             </p>
           </div>
         </div>
@@ -341,7 +341,7 @@
       <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 overflow-hidden shadow-sm">
         <div class="p-4 border-b border-stone-100 dark:border-zinc-800">
           <h2 class="text-base font-extrabold text-stone-900 dark:text-white">Цены «везу стакан» vs рынок</h2>
-          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Фиксированные цены без скидок за срок • Дешевле мелкого опта Москвы</p>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Фиксированные цены без скидок за срок • На период пробной эксплуатации приложения расчёты осуществляются наличными денежными средствами</p>
         </div>
 
         <div class="overflow-x-auto">
@@ -506,7 +506,7 @@
           <div>
             <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 dark:text-zinc-500">Профиль кофейни</span>
             <h2 id="profileCafeName" class="text-base font-extrabold text-stone-900 dark:text-white mt-0.5">Профиль ещё не создан</h2>
-            <p id="profileMetaLine" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Создастся автоматически при первой отправке заказа</p>
+            <p id="profileMetaLine" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Создастся автоматически при первой отправке заявки</p>
           </div>
           <span id="subStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-200 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300 shrink-0">
             Не активна
@@ -516,6 +516,7 @@
         <div id="profileDetailsBox" class="grid grid-cols-1 gap-1.5 text-xs bg-stone-50 dark:bg-zinc-800/60 p-3 rounded-xl border border-stone-100 dark:border-zinc-800 text-stone-600 dark:text-zinc-300">
           <div>Адрес: <b id="profileAddressVal">—</b></div>
           <div>Контакт: <b id="profileContactVal">—</b></div>
+          <div>Оплата: <b>Наличными (согласование после заявки)</b></div>
           <div>Telegram ID: <b id="profileTgIdVal">локальный режим</b></div>
         </div>
 
@@ -525,7 +526,7 @@
             <span class="text-stone-400">Остаток до истечения подписки</span>
             <span id="subDurationLabel" class="font-bold text-amber-400">—</span>
           </div>
-          <div id="subCountdownDisplay" class="text-lg font-extrabold tracking-tight">Подписка не оформлена</div>
+          <div id="subCountdownDisplay" class="text-lg font-extrabold tracking-tight">Заявка на подписку не отправлена</div>
           <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
             <div id="subProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
@@ -536,14 +537,14 @@
         </div>
       </div>
 
-      <!-- История заказов -->
+      <!-- История заявок -->
       <div class="rounded-2xl p-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">История заказов</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">История заявок</h3>
           <span id="ordersCountBadge" class="text-[11px] font-semibold text-stone-400">0</span>
         </div>
         <div id="ordersHistoryList" class="space-y-2 text-xs">
-          <p class="text-stone-400">Заказов пока нет.</p>
+          <p class="text-stone-400">Заявок пока нет.</p>
         </div>
       </div>
 
@@ -563,7 +564,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-extrabold text-red-700 dark:text-red-400">Локальные данные (localStorage)</h3>
-            <p class="text-[11px] text-stone-500 dark:text-zinc-400">Профиль, подписка, история заказов и черновик</p>
+            <p class="text-[11px] text-stone-500 dark:text-zinc-400">Профиль, подписка, история заявок и черновик</p>
           </div>
           <button id="resetStorageBtn" type="button" onclick="requestStorageReset()" class="px-3 py-2 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-xs font-bold hover:bg-red-100 transition shrink-0">
             Сбросить
@@ -624,12 +625,12 @@
     </div>
   </nav>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАЯВКИ И СБП ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАЯВКИ (НАЛИЧНЫЕ) ==================== -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление и оплата СБП</h3>
+          <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Оформление заявки</h3>
           <p id="modalOrderSummary" class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">Тариф «Старт» • 2 000 стак. + 1 300 крыш.</p>
         </div>
         <button onclick="closeModal('checkoutModal')" class="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-stone-500 hover:text-stone-900 dark:hover:text-white">
@@ -637,12 +638,18 @@
         </button>
       </div>
 
+      <!-- Предупреждение об оплате наличными -->
+      <div class="rounded-xl p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+        <p class="font-bold">💵 Расчёт наличными денежными средствами (единовременно за весь срок подписки)</p>
+        <p class="text-[11px] leading-relaxed">В связи с проведением опытной эксплуатации (обкатки) приложения приём онлайн-платежей временно приостановлен. После направления заявки представитель сервиса свяжется с вами в кратчайший срок для подтверждения параметров заказа и согласования выездного расчёта за весь выбранный период подписки.</p>
+      </div>
+
       <!-- Сводка заказа в модалке -->
       <div id="modalOrderDetailsBox" class="p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 border border-stone-200/80 dark:border-zinc-700 text-xs space-y-1 text-stone-600 dark:text-zinc-300">
       </div>
 
-      <!-- Шаг 1: Данные кофейни -->
-      <form id="checkoutForm" onsubmit="prepareSbpPayment(event)" class="space-y-3">
+      <!-- Форма заявки -->
+      <form id="checkoutForm" onsubmit="submitCashOrder(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Название кофейни *</label>
           <input type="text" id="cafeNameInput" required placeholder="Например: Кафе А" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
@@ -658,67 +665,24 @@
           <input type="text" id="cafeContactInput" required placeholder="+7 (999) 000-00-00 или @barista" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
         </div>
 
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 dark:text-zinc-300 mb-1">Комментарий (необязательно)</label>
+          <input type="text" id="cafeCommentInput" placeholder="Удобное время для связи или пожелания" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+
         <div class="pt-1 flex gap-2">
           <button type="button" onclick="copyOrderSummaryText()" class="py-3.5 px-3.5 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 text-stone-800 dark:text-zinc-200 font-semibold text-xs transition shrink-0" title="Скопировать текст заявки">
             Скопировать
           </button>
-          <button type="submit" class="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
-            Перейти к оплате по СБП
+          <button type="submit" class="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-zinc-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
+            Отправить заявку
           </button>
         </div>
       </form>
-
-      <!-- Шаг 2: Блок оплаты по СБП -->
-      <div id="sbpPaymentPanel" class="hidden rounded-2xl p-4 bg-stone-50 dark:bg-zinc-800/70 border border-stone-200 dark:border-zinc-700 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-black">СБП</span>
-            <span class="text-xs font-extrabold text-stone-900 dark:text-white">Оплата по Системе быстрых платежей</span>
-          </div>
-          <span id="sbpTimerBadge" class="text-xs font-bold text-amber-600 dark:text-amber-400">05:00</span>
-        </div>
-
-        <!-- Выбор банка -->
-        <div>
-          <span class="text-[11px] font-semibold text-stone-500 dark:text-zinc-400 block mb-1.5">Выберите банк:</span>
-          <div id="sbpBanksGrid" class="grid grid-cols-3 gap-1.5 text-[11px]"></div>
-        </div>
-
-        <!-- QR-код и сумма -->
-        <div class="flex items-center gap-3.5 bg-white dark:bg-zinc-900 p-3 rounded-xl border border-stone-200 dark:border-zinc-800">
-          <div id="sbpQrContainer" class="w-24 h-24 shrink-0 rounded-lg bg-white p-1.5 border border-stone-200 flex items-center justify-center"></div>
-          <div class="min-w-0 flex-1 space-y-1">
-            <span class="text-[11px] text-stone-400 block">К оплате по СБП:</span>
-            <span id="sbpAmountDisplay" class="text-lg font-extrabold text-stone-900 dark:text-white block">0 ₽</span>
-            <span id="sbpStatusText" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block">Ожидает оплаты</span>
-            <div class="flex gap-1.5 pt-1 flex-wrap">
-              <button type="button" onclick="openSbpBankLink()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">
-                Открыть в банке
-              </button>
-              <button type="button" onclick="copySbpLink()" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-200 text-[11px] font-semibold">
-                Ссылка СБП
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="checkSbpStatus()" class="py-2.5 px-3 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs font-bold text-stone-800 dark:text-zinc-200 hover:bg-stone-100 transition">
-            Проверить статус
-          </button>
-          <button type="button" onclick="confirmSbpPayment()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition shadow-sm">
-            Подтвердить оплату СБП (демо)
-          </button>
-        </div>
-
-        <button type="button" onclick="backToCheckoutForm()" class="w-full text-[11px] text-stone-500 hover:text-stone-900 dark:hover:text-white font-semibold">
-          ← Изменить данные кофейни
-        </button>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS + СБП ==================== -->
+  <!-- ==================== МОДАЛЬНОЕ ОКНО 2: ВЫЗОВ SOS (НАЛИЧНЫЕ) ==================== -->
   <div id="sosModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border-t sm:border border-stone-200 dark:border-zinc-800 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
@@ -734,6 +698,11 @@
         </button>
       </div>
 
+      <!-- Уведомление об оплате наличными для SOS -->
+      <div class="rounded-xl p-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-[11px] text-amber-900 dark:text-amber-200">
+        💵 Расчёт по экстренному довозу осуществляется <b>наличными денежными средствами</b> в связи с проведением обкатки приложения. После отправки заявки представитель сервиса свяжется с вами для подтверждения доставки на следующий день и проведения расчёта.
+      </div>
+
       <!-- Выбор количества стаканов и крышек для SOS-партии -->
       <div class="space-y-2.5 bg-stone-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-stone-200/80 dark:border-zinc-800" id="sosItemsSelector">
         <!-- Заполняется через JS -->
@@ -746,17 +715,18 @@
           <span class="text-[11px] text-stone-400" id="sosTariffAppliedLabel">Расчёт по тарифу «Старт»</span>
         </div>
         <div class="text-right">
-          <span class="text-xs text-stone-400 block">К оплате за довоз</span>
+          <span class="text-xs text-stone-400 block">Наличными при доставке</span>
           <span id="sosTotalPrice" class="text-lg font-extrabold text-red-600 dark:text-red-400">1 520 ₽</span>
         </div>
       </div>
 
-      <div>
+      <div class="space-y-2">
+        <input type="text" id="sosContactInput" placeholder="Ваш телефон или @username (если не заполняли профиль)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-xs focus:outline-none focus:border-red-500" />
         <input type="text" id="sosCommentInput" placeholder="Кофейня / адрес или комментарий (например: Кафе А)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-xs focus:outline-none focus:border-red-500" />
       </div>
 
       <button onclick="submitSosOrder()" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold text-sm transition shadow-lg shadow-red-600/25">
-        Оплатить SOS по СБП (демо) и вызвать на завтра
+        Отправить SOS-заявку на завтра (наличные)
       </button>
     </div>
   </div>
@@ -769,23 +739,15 @@
       </div>
       <div class="flex-1 text-xs">
         <p id="toastTitle" class="font-bold text-sm text-white">Заявка принята!</p>
-        <p id="toastBody" class="text-stone-300 mt-0.5 leading-relaxed">Мы свяжемся с вами в Telegram в ближайшее время.</p>
+        <p id="toastBody" class="text-stone-300 mt-0.5 leading-relaxed">Оплата наличными при доставке. Я свяжусь с вами в ближайшее время.</p>
       </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'vezu_stakan_state_v1';
-    const TELEGRAM_BOT_TOKEN = '9001416949:AAEbjWnH9q1HHOUoMJ-hr6klotru0-IIAZY';
-    const TELEGRAM_ADMIN_CHAT_ID = '1422215616';
-    const SBP_BANKS = [
-      'Любой банк по СБП',
-      'Сбер',
-      'Т-Банк',
-      'Альфа-Банк',
-      'ВТБ',
-      'Райффайзен'
-    ];
+    // Cloudflare Worker для безопасной отправки заявок в Telegram без засвета токена
+    const NOTIFY_WEBHOOK_URL = 'https://vezu-stakan-notify.alexandr2018kuchin.workers.dev/';
 
     // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
     let state = {
@@ -805,7 +767,7 @@
         90: 'Чёрные'
       },
       profile: null, // { cafeName, address, contact, tgUser, tgId, createdAt }
-      subscription: null, // { status, months, startedAt, expiresAt, tierName, totalCups, totalLids, totalSum, bank }
+      subscription: null, // { status, months, startedAt, expiresAt, tierName, monthlyCups, monthlyLids, totalSum, paymentMethod }
       ordersHistory: [],
       sosQuantities: {
         250: 50,
@@ -817,16 +779,6 @@
         90: 50
       },
       sosHistory: []
-    };
-
-    let sbpSession = {
-      bank: 'Любой банк по СБП',
-      amount: 0,
-      link: '',
-      timerSeconds: 300,
-      timerInterval: null,
-      checksCount: 0,
-      pendingOrder: null
     };
 
     function saveToStorage() {
@@ -902,7 +854,6 @@
     }
 
     // ==================== ТАРИФЫ И РЫНОЧНЫЕ БЕНЧМАРКИ ====================
-    // Цены в рублях за 1 двухслойный стакан (определяются суммарным объёмом СТАКАНОВ)
     const PRICING_TIERS = {
       trial: {
         id: 'trial',
@@ -940,7 +891,6 @@
       }
     };
 
-    // Цены на крышки флип-топ
     const LIDS_CONFIG = {
       80: {
         diameter: 80,
@@ -958,7 +908,6 @@
       }
     };
 
-    // Средние цены мелкого опта Москвы для расчёта экономии
     const MARKET_CUP_PRICES = {
       250: 6.50,
       300: 8.40,
@@ -983,7 +932,6 @@
       document.documentElement.classList.add('dark');
     }
 
-    // Форматирование чисел и валюты
     function formatRub(num) {
       return num.toLocaleString('ru-RU', {
         minimumFractionDigits: num % 1 === 0 ? 0 : 2,
@@ -995,7 +943,6 @@
       return Math.round(num).toLocaleString('ru-RU');
     }
 
-    // Активный тариф определяется строго по суммарному объёму СТАКАНОВ
     function getActiveTier() {
       if (state.mode === 'trial') {
         return PRICING_TIERS.trial;
@@ -1014,7 +961,6 @@
       return state.lids[80] + state.lids[90];
     }
 
-    // Соответствующее количество стаканов под каждый диаметр крышек
     function getMatchingCupsForLid(diameter) {
       if (diameter === 80) {
         return state.quantities[250] + state.quantities[300];
@@ -1071,7 +1017,6 @@
       if (action === 'zero') {
         state.lids[diameter] = 0;
       } else if (action === 'half') {
-        // 50% от соответствующих стаканов с округлением до 50 шт.
         state.lids[diameter] = Math.round((matchingCups * 0.5) / 50) * 50;
       } else if (action === 'match') {
         state.lids[diameter] = matchingCups;
@@ -1100,7 +1045,6 @@
       const monthsMultiplier = isTrial ? 1 : state.months;
       const cupStep = isTrial ? 50 : 100;
 
-      // 3. Подсчёт итогов (ровная цена за единицу * кол-во месяцев для подписки)
       let cupsSumMonth = 0;
       let marketCupsSumMonth = 0;
       CUP_SIZES.forEach(c => {
@@ -1124,7 +1068,7 @@
       const durationSelectorHtml = isTrial
         ? `<div class="flex items-center justify-between text-xs bg-white/5 rounded-xl px-3 py-2">
              <span class="text-stone-300">Срок поставки:</span>
-             <span class="font-bold text-amber-400">Разовый (500 шт.)</span>
+             <span class="font-bold text-amber-400">Разовый (500 шт.) • Наличные</span>
            </div>`
         : `<div class="space-y-1.5">
              <div class="flex items-center justify-between text-[11px] text-stone-400">
@@ -1150,8 +1094,8 @@
       durationHolder.innerHTML = durationSelectorHtml;
 
       document.getElementById('summaryPeriodLabel').textContent = isTrial
-        ? 'Разовый пробный заказ'
-        : `Итого за ${monthsMultiplier} мес. (ровная цена)`;
+        ? 'Разовый пробный заказ (наличными)'
+        : `Итого за ${monthsMultiplier} мес. (оплата наличными)`;
       document.getElementById('totalPriceDisplay').textContent = formatRub(totalOrderSum);
       document.getElementById('totalCompositionSub').textContent =
         `Стаканы: ${formatRub(cupsSumMonth * monthsMultiplier)} • Крышки: ${formatRub(lidsSumMonth * monthsMultiplier)}`;
@@ -1168,14 +1112,12 @@
         trialBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white flex items-center justify-center gap-1.5';
       }
 
-      // Бейдж и описание тарифа
       const tierBadge = document.getElementById('tierBadge');
       tierBadge.textContent = tier.name;
       tierBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${tier.badgeClass}`;
       document.getElementById('tierSubtitle').textContent = tier.subtitle;
       document.getElementById('totalQtyDisplay').textContent = `${formatInt(totalCups)} шт.`;
 
-      // Прогресс-бар тарифов и валидация минимума
       const progressWrapper = document.getElementById('tierProgressWrapper');
       const modeNotice = document.getElementById('modeNotice');
       const checkoutBtn = document.getElementById('openCheckoutBtn');
@@ -1226,7 +1168,7 @@
         }
       }
 
-      // 1. Отрисовка карточек стаканов (строго без подписей напитков)
+      // 1. Карточки стаканов
       const cupsContainer = document.getElementById('cupsContainer');
       cupsContainer.innerHTML = CUP_SIZES.map(cup => {
         const qty = state.quantities[cup.size];
@@ -1263,7 +1205,7 @@
         `;
       }).join('');
 
-      // 2. Отрисовка раздельного блока крышек (d 80 мм и d 90 мм)
+      // 2. Карточки крышек
       const lidsContainer = document.getElementById('lidsContainer');
       lidsContainer.innerHTML = [80, 90].map(diam => {
         const cfg = LIDS_CONFIG[diam];
@@ -1286,7 +1228,6 @@
                 <span class="text-[11px] text-stone-400 block mt-0.5">${cfg.compatLabel} (стаканов: ${formatInt(matchingCups)} шт.)</span>
               </div>
 
-              <!-- Степпер крышек (шаг 50 шт.) -->
               <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-zinc-800 p-1 rounded-xl shrink-0">
                 <button onclick="changeLidQty(${diam}, -50)" aria-label="Уменьшить крышки" class="w-8 h-8 rounded-lg bg-white dark:bg-zinc-700 text-stone-800 dark:text-white font-bold text-base flex items-center justify-center shadow-2xs active:scale-95 transition">
                   −
@@ -1301,9 +1242,7 @@
               </div>
             </div>
 
-            <!-- Выбор цвета крышек и быстрые кнопки (0 / 50% / = стаканам) -->
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100 dark:border-zinc-800 flex-wrap">
-              <!-- Переключатель цвета -->
               <div class="flex items-center gap-1 bg-stone-100 dark:bg-zinc-800 p-0.5 rounded-lg text-[11px]">
                 <button type="button" onclick="setLidColor(${diam}, 'Чёрные')" class="px-2 py-1 rounded-md font-semibold transition flex items-center gap-1 ${selectedColor === 'Чёрные' ? 'bg-white dark:bg-zinc-700 text-stone-900 dark:text-white shadow-2xs' : 'text-stone-500 dark:text-zinc-400'}">
                   <span class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-stone-400 inline-block"></span>
@@ -1315,7 +1254,6 @@
                 </button>
               </div>
 
-              <!-- Быстрые кнопки в 1 клик -->
               <div class="flex items-center gap-1 text-[11px]">
                 <button type="button" onclick="setLidQuickAction(${diam}, 'zero')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 font-semibold text-stone-600 dark:text-zinc-300 transition">
                   0
@@ -1329,7 +1267,6 @@
               </div>
             </div>
 
-            <!-- Сумма по позиции и мягкая валидация -->
             <div class="flex items-center justify-between text-xs">
               <span class="text-stone-400">Сумма по позиции:</span>
               <span class="font-bold text-stone-900 dark:text-white">${qty > 0 ? formatRub(rowSum) : '0 ₽'}</span>
@@ -1379,7 +1316,6 @@
         `;
       }
 
-      // Обновляем вкладку «Поставка и SOS»
       updateSosTabState(tier, totalCups, totalLids, isTrial);
       renderProfileTab();
       renderOrdersHistory();
@@ -1462,7 +1398,6 @@
     }
 
     function closeModal(modalId) {
-      if (modalId === 'checkoutModal') stopSbpTimer();
       const modal = document.getElementById(modalId);
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -1477,6 +1412,7 @@
       const textToCopy = [
         `Заявка «везу стакан» — ${cafeName}`,
         ...info.lines,
+        'Оплата: наличными сразу за весь срок подписки (личная встреча)',
         address ? `Адрес: ${address}` : '',
         contact ? `Контакт: ${contact}` : ''
       ].filter(Boolean).join('\n');
@@ -1489,14 +1425,14 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('Заявка скопирована', 'Можете вставить текст в чат с менеджером.');
+        showToast('Заявка скопирована', 'Можете вставить текст в чат.');
       } catch (err) {
-        showToast('Не удалось скопировать', 'Отправьте заявку через оплату по СБП.');
+        showToast('Не удалось скопировать', 'Нажмите «Отправить заявку».');
       }
       document.body.removeChild(textarea);
     }
 
-    // ==================== СВОДКА ЗАКАЗА И ОПЛАТА ПО СБП ====================
+    // ==================== СВОДКА ЗАКАЗА И ОТПРАВКА ЗАЯВКИ (НАЛИЧНЫЕ) ====================
     function buildOrderSummaryLines() {
       const tier = getActiveTier();
       const totalCups = getTotalCupsQty();
@@ -1527,7 +1463,7 @@
           `Тариф: ${tier.name} (${isTrial ? 'пробный 1 раз' : `подписка на ${monthsMultiplier} мес., поставки по ПН`})`,
           `Стаканы (${formatInt(totalCups * monthsMultiplier)} шт.): 250 мл — ${state.quantities[250] * monthsMultiplier}, 300 мл — ${state.quantities[300] * monthsMultiplier}, 400 мл — ${state.quantities[400] * monthsMultiplier} (${formatRub(cupsSum)})`,
           `Крышки (${formatInt(totalLids * monthsMultiplier)} шт.): d 80 (${state.lidColors[80]}) — ${state.lids[80] * monthsMultiplier}, d 90 (${state.lidColors[90]}) — ${state.lids[90] * monthsMultiplier} (${formatRub(lidsSum)})`,
-          `Итого к оплате: ${formatRub(totalSum)}`
+          `Итого (наличными): ${formatRub(totalSum)}`
         ]
       };
     }
@@ -1547,157 +1483,21 @@
         if (!document.getElementById('cafeContactInput').value) document.getElementById('cafeContactInput').value = state.profile.contact || '';
       }
 
-      document.getElementById('checkoutForm').classList.remove('hidden');
-      document.getElementById('sbpPaymentPanel').classList.add('hidden');
-      stopSbpTimer();
-
       const modal = document.getElementById('checkoutModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function prepareSbpPayment(e) {
+    function submitCashOrder(e) {
       e.preventDefault();
       const cafeName = document.getElementById('cafeNameInput').value.trim();
       const address = document.getElementById('cafeAddressInput').value.trim();
       const contact = document.getElementById('cafeContactInput').value.trim();
+      const comment = document.getElementById('cafeCommentInput').value.trim();
       if (!cafeName || !address || !contact) return;
 
       const info = buildOrderSummaryLines();
       const tgUser = tg?.initDataUnsafe?.user || null;
-
-      // Автоматически создаём или обновляем профиль кофейни
-      state.profile = {
-        cafeName,
-        address,
-        contact,
-        tgUser: tgUser ? `@${tgUser.username || tgUser.first_name}` : contact,
-        tgId: tgUser?.id ? String(tgUser.id) : (state.profile?.tgId || 'локальный режим'),
-        createdAt: state.profile?.createdAt || new Date().toISOString()
-      };
-      saveToStorage();
-      renderProfileTab();
-
-      sbpSession.amount = Number(info.totalSum.toFixed(2));
-      sbpSession.link = `https://qr.nspk.ru/AS10000000000000000000000000000001?type=02&bank=100000000111&sum=${Math.round(sbpSession.amount * 100)}&cur=RUB&crc=AB75`;
-      sbpSession.checksCount = 0;
-      sbpSession.pendingOrder = {
-        cafeName,
-        address,
-        contact,
-        info
-      };
-
-      document.getElementById('checkoutForm').classList.add('hidden');
-      document.getElementById('sbpPaymentPanel').classList.remove('hidden');
-      document.getElementById('sbpAmountDisplay').textContent = formatRub(sbpSession.amount);
-      document.getElementById('sbpStatusText').textContent = 'Ожидает оплаты';
-      document.getElementById('sbpStatusText').className = 'text-[11px] font-semibold text-amber-600 dark:text-amber-400 block';
-
-      renderSbpBanks();
-      renderSbpQrSvg();
-      startSbpTimer();
-    }
-
-    function backToCheckoutForm() {
-      stopSbpTimer();
-      document.getElementById('sbpPaymentPanel').classList.add('hidden');
-      document.getElementById('checkoutForm').classList.remove('hidden');
-    }
-
-    function renderSbpBanks() {
-      const grid = document.getElementById('sbpBanksGrid');
-      grid.innerHTML = SBP_BANKS.map(bank => `
-        <button type="button" onclick="selectSbpBank('${bank}')" class="px-2 py-1.5 rounded-lg border text-left font-semibold truncate transition ${sbpSession.bank === bank ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-indigo-400'}">
-          ${bank}
-        </button>
-      `).join('');
-    }
-
-    function selectSbpBank(bankName) {
-      sbpSession.bank = bankName;
-      renderSbpBanks();
-    }
-
-    function renderSbpQrSvg() {
-      const container = document.getElementById('sbpQrContainer');
-      const cells = [];
-      const size = 11;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
-          const hash = ((r * 7 + c * 13 + Math.round(sbpSession.amount)) % 3 === 0);
-          if (isFinder || hash) {
-            cells.push(`<rect x="${c * 8 + 4}" y="${r * 8 + 4}" width="6" height="6" rx="1" fill="#18181b"/>`);
-          }
-        }
-      }
-      container.innerHTML = `<svg viewBox="0 0 96 96" class="w-full h-full">${cells.join('')}</svg>`;
-    }
-
-    function startSbpTimer() {
-      stopSbpTimer();
-      sbpSession.timerSeconds = 300;
-      updateSbpTimerBadge();
-      sbpSession.timerInterval = setInterval(() => {
-        sbpSession.timerSeconds = Math.max(0, sbpSession.timerSeconds - 1);
-        updateSbpTimerBadge();
-        if (sbpSession.timerSeconds === 0) {
-          stopSbpTimer();
-          document.getElementById('sbpStatusText').textContent = 'Время QR-кода истекло';
-        }
-      }, 1000);
-    }
-
-    function stopSbpTimer() {
-      if (sbpSession.timerInterval) {
-        clearInterval(sbpSession.timerInterval);
-        sbpSession.timerInterval = null;
-      }
-    }
-
-    function updateSbpTimerBadge() {
-      const mins = String(Math.floor(sbpSession.timerSeconds / 60)).padStart(2, '0');
-      const secs = String(sbpSession.timerSeconds % 60).padStart(2, '0');
-      const badge = document.getElementById('sbpTimerBadge');
-      if (badge) badge.textContent = `${mins}:${secs}`;
-    }
-
-    function openSbpBankLink() {
-      showToast(`Переход в ${sbpSession.bank}`, 'В демо-режиме нажмите «Подтвердить оплату СБП (демо)» ниже.');
-    }
-
-    function copySbpLink() {
-      const textarea = document.createElement('textarea');
-      textarea.value = sbpSession.link;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Ссылка СБП скопирована', 'Платёжная ссылка СБП в буфере обмена.');
-      } catch (err) {
-        showToast('Ссылка СБП готова', sbpSession.link);
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function checkSbpStatus() {
-      sbpSession.checksCount += 1;
-      if (sbpSession.checksCount >= 2) {
-        confirmSbpPayment();
-      } else {
-        document.getElementById('sbpStatusText').textContent = 'Платёж в обработке банка... Нажмите ещё раз или подтвердите';
-        showToast('Проверяем платёж в СБП', 'Банк обрабатывает операцию. Повторите проверку или нажмите «Подтвердить оплату».');
-      }
-    }
-
-    function confirmSbpPayment() {
-      if (!sbpSession.pendingOrder) return;
-      stopSbpTimer();
-
-      const { cafeName, address, contact, info } = sbpSession.pendingOrder;
       const now = new Date();
       const expires = new Date(now);
       if (info.isTrial) {
@@ -1706,9 +1506,19 @@
         expires.setMonth(expires.getMonth() + info.monthsMultiplier);
       }
 
+      // Сохраняем или обновляем профиль кофейни
+      state.profile = {
+        cafeName,
+        address,
+        contact,
+        tgUser: tgUser ? `@${tgUser.username || tgUser.first_name}` : contact,
+        tgId: tgUser?.id ? String(tgUser.id) : (state.profile?.tgId || 'локальный режим'),
+        createdAt: state.profile?.createdAt || now.toISOString()
+      };
+
       if (!info.isTrial) {
         state.subscription = {
-          status: 'active',
+          status: 'pending',
           months: info.monthsMultiplier,
           startedAt: now.toISOString(),
           expiresAt: expires.toISOString(),
@@ -1716,7 +1526,7 @@
           monthlyCups: info.monthlyCups,
           monthlyLids: info.monthlyLids,
           totalSum: Number(info.totalSum.toFixed(2)),
-          bank: sbpSession.bank
+          paymentMethod: 'Наличные'
         };
       }
 
@@ -1726,47 +1536,50 @@
         cafeName,
         address,
         contact,
+        comment,
         mode: state.mode,
         months: info.monthsMultiplier,
         tierName: info.tier.name,
         totalCups: info.totalCups,
         totalLids: info.totalLids,
         totalSum: Number(info.totalSum.toFixed(2)),
-        bank: sbpSession.bank,
-        status: 'Оплачено (СБП)'
+        paymentMethod: 'Наличные',
+        status: 'Заявка отправлена • Наличные'
       };
       state.ordersHistory.unshift(orderRecord);
 
       if (tg && tg.sendData) {
         try {
-          tg.sendData(JSON.stringify({ type: 'subscription_paid_sbp', ...orderRecord }));
+          tg.sendData(JSON.stringify({ type: 'subscription_request_cash', ...orderRecord }));
         } catch (err) {
           console.warn('Telegram sendData fallback:', err);
         }
       }
 
       const adminText = [
-        '🧾 <b>Новый оплаченный заказ (СБП)</b>',
+        '🧾 <b>Новая заявка «везу стакан» (НАЛИЧНЫЕ)</b>',
         `Номер: <code>${orderRecord.id}</code>`,
         `Кофейня: <b>${escapeHtml(cafeName)}</b>`,
         `Адрес: ${escapeHtml(address)}`,
         `Контакт: ${escapeHtml(contact)}`,
+        tgUser?.username ? `TG: @${escapeHtml(tgUser.username)}` : '',
         `Тариф: ${escapeHtml(info.tier.name)} (${info.isTrial ? 'пробный 1 раз' : `${info.monthsMultiplier} мес.`})`,
         `Стаканы: ${formatInt(info.totalCups)} шт. (250: ${state.quantities[250] * info.monthsMultiplier}, 300: ${state.quantities[300] * info.monthsMultiplier}, 400: ${state.quantities[400] * info.monthsMultiplier})`,
         `Крышки: ${formatInt(info.totalLids)} шт. (d80 ${escapeHtml(state.lidColors[80])}: ${state.lids[80] * info.monthsMultiplier}, d90 ${escapeHtml(state.lidColors[90])}: ${state.lids[90] * info.monthsMultiplier})`,
-        `Сумма: <b>${formatRub(info.totalSum)}</b> (${escapeHtml(sbpSession.bank)})`
-      ].join('\n');
+        `Сумма: <b>${formatRub(info.totalSum)}</b> (наличными сразу за весь срок)`,
+        comment ? `Комментарий: ${escapeHtml(comment)}` : ''
+      ].filter(Boolean).join('\n');
       sendAdminTelegramNotification(adminText);
 
-      sbpSession.pendingOrder = null;
+      document.getElementById('cafeCommentInput').value = '';
       saveToStorage();
       closeModal('checkoutModal');
       renderAll();
       switchTab('profile');
 
       showToast(
-        info.isTrial ? 'Пробный заказ оплачен по СБП!' : 'Подписка оплачена и активна!',
-        `${cafeName}: ${info.tier.name} (${formatRub(info.totalSum)} через ${sbpSession.bank}).`
+        'Заявка отправлена!',
+        'Я свяжусь с вами в ближайшее время, чтобы подтвердить детали и приехать за оплатой наличными за весь срок.'
       );
     }
 
@@ -1801,7 +1614,7 @@
         tgIdEl.textContent = state.profile.tgId || 'локальный режим';
       } else {
         nameEl.textContent = 'Профиль ещё не создан';
-        metaEl.textContent = 'Создастся автоматически при первой отправке заказа';
+        metaEl.textContent = 'Создастся автоматически при первой отправке заявки';
         addrEl.textContent = '—';
         contactEl.textContent = '—';
         tgIdEl.textContent = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : 'локальный режим';
@@ -1823,8 +1636,8 @@
         const leftRatio = Math.max(0, Math.min(1, (endMs - Date.now()) / totalDuration));
 
         if (!rem.expired) {
-          statusBadge.textContent = 'Активна';
-          statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0';
+          statusBadge.textContent = 'Заявка принята';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 shrink-0';
           navDot.classList.remove('hidden');
         } else {
           statusBadge.textContent = 'Истекла';
@@ -1835,14 +1648,14 @@
         durationLabel.textContent = `${sub.tierName} • ${sub.months} мес.`;
         countdownEl.textContent = rem.text;
         progressEl.style.width = `${Math.round(leftRatio * 100)}%`;
-        startEl.textContent = `Старт: ${new Date(sub.startedAt).toLocaleDateString('ru-RU')}`;
+        startEl.textContent = `Заявка: ${new Date(sub.startedAt).toLocaleDateString('ru-RU')}`;
         endEl.textContent = `До: ${new Date(sub.expiresAt).toLocaleDateString('ru-RU')}`;
       } else {
         statusBadge.textContent = 'Не активна';
         statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-stone-200 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300 shrink-0';
         navDot.classList.add('hidden');
         durationLabel.textContent = '—';
-        countdownEl.textContent = 'Подписка не оформлена';
+        countdownEl.textContent = 'Заявка на подписку не отправлена';
         progressEl.style.width = '0%';
         startEl.textContent = 'Старт: —';
         endEl.textContent = 'Окончание: —';
@@ -1855,7 +1668,7 @@
       badge.textContent = String(state.ordersHistory.length);
 
       if (state.ordersHistory.length === 0) {
-        list.innerHTML = '<p class="text-stone-400">Заказов пока нет.</p>';
+        list.innerHTML = '<p class="text-stone-400">Заявок пока нет.</p>';
         return;
       }
 
@@ -1864,7 +1677,7 @@
           <div>
             <span class="font-bold text-stone-900 dark:text-white block">${ord.tierName} • ${ord.mode === 'trial' ? 'пробный' : `${ord.months} мес.`}</span>
             <span class="text-[11px] text-stone-500 dark:text-zinc-400 block">${formatInt(ord.totalCups)} стак. + ${formatInt(ord.totalLids)} крыш.</span>
-            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">${ord.status} (${ord.bank})</span>
+            <span class="text-[10px] text-amber-700 dark:text-amber-400 font-semibold">${ord.status}</span>
           </div>
           <div class="text-right shrink-0">
             <span class="font-extrabold text-stone-900 dark:text-white block">${formatRub(ord.totalSum)}</span>
@@ -1889,8 +1702,13 @@
       const tomorrowStr = tomorrow.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
       document.getElementById('sosDeliveryDateLabel').textContent = `завтра (${tomorrowStr})`;
 
-      if (state.profile && !document.getElementById('sosCommentInput').value.trim()) {
-        document.getElementById('sosCommentInput').value = `${state.profile.cafeName}${state.profile.address ? `, ${state.profile.address}` : ''}`;
+      if (state.profile) {
+        if (!document.getElementById('sosContactInput').value.trim() && state.profile.contact) {
+          document.getElementById('sosContactInput').value = state.profile.contact;
+        }
+        if (!document.getElementById('sosCommentInput').value.trim()) {
+          document.getElementById('sosCommentInput').value = `${state.profile.cafeName}${state.profile.address ? `, ${state.profile.address}` : ''}`;
+        }
       }
 
       renderSosModal();
@@ -1971,6 +1789,13 @@
         return;
       }
 
+      const contactVal = document.getElementById('sosContactInput').value.trim() || state.profile?.contact || '';
+      if (!contactVal) {
+        showToast('Укажите контакт для связи', 'Введите телефон или @username в Telegram, чтобы я мог быстро подтвердить довоз.');
+        document.getElementById('sosContactInput').focus();
+        return;
+      }
+
       const tier = getActiveTier();
       let sosSum = 0;
       CUP_SIZES.forEach(c => sosSum += state.sosQuantities[c.size] * tier.prices[c.size]);
@@ -1983,7 +1808,7 @@
         cups: totalSosCups,
         lids: totalSosLids,
         sum: Number(sosSum.toFixed(2)),
-        details: `Стаканы: ${totalSosCups} шт. • Крышки: ${totalSosLids} шт.${comment ? ` • ${comment}` : ''} • Оплачено по СБП`
+        details: `Стаканы: ${totalSosCups} шт. • Крышки: ${totalSosLids} шт.${comment ? ` • ${comment}` : ''} • Наличные`
       };
 
       state.sosHistory.unshift(sosRecord);
@@ -1993,27 +1818,29 @@
 
       if (tg && tg.sendData) {
         try {
-          tg.sendData(JSON.stringify({ type: 'sos_delivery_paid_sbp', ...sosRecord }));
+          tg.sendData(JSON.stringify({ type: 'sos_delivery_request_cash', contact: contactVal, ...sosRecord }));
         } catch (err) {
           console.warn('Telegram sendData fallback:', err);
         }
       }
 
+      const tgUser = tg?.initDataUnsafe?.user || null;
       const sosAdminText = [
-        '🚨 <b>SOS-довоз на завтра (СБП)</b>',
+        '🚨 <b>SOS-заявка на завтра (НАЛИЧНЫЕ)</b>',
         `Кофейня: <b>${escapeHtml(state.profile?.cafeName || 'Не указана')}</b>`,
         `Адрес: ${escapeHtml(state.profile?.address || '—')}`,
-        `Контакт: ${escapeHtml(state.profile?.contact || '—')}`,
+        `Контакт: ${escapeHtml(contactVal)}`,
+        tgUser?.username ? `TG: @${escapeHtml(tgUser.username)}` : '',
         `Стаканы: ${formatInt(totalSosCups)} шт. (250: ${state.sosQuantities[250]}, 300: ${state.sosQuantities[300]}, 400: ${state.sosQuantities[400]})`,
         `Крышки: ${formatInt(totalSosLids)} шт. (d80: ${state.sosLids[80]}, d90: ${state.sosLids[90]})`,
-        `Сумма: <b>${formatRub(sosSum)}</b>`,
+        `Сумма: <b>${formatRub(sosSum)}</b> (наличными при получении)`,
         comment ? `Комментарий: ${escapeHtml(comment)}` : ''
       ].filter(Boolean).join('\n');
       sendAdminTelegramNotification(sosAdminText);
 
       showToast(
-        'SOS-довоз оплачен по СБП и оформлен на завтра!',
-        `Привезём ${formatInt(totalSosCups)} стак. и ${formatInt(totalSosLids)} крыш. (${formatRub(sosSum)}), чтобы хватило до понедельника.`
+        'SOS-заявка отправлена! Оплата наличными',
+        `Довоз на завтра: ${formatInt(totalSosCups)} стак. и ${formatInt(totalSosLids)} крыш. (${formatRub(sosSum)}). Свяжусь с вами в ближайшее время.`
       );
     }
 
@@ -2025,18 +1852,16 @@
     }
 
     function sendAdminTelegramNotification(htmlText) {
-      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_ADMIN_CHAT_ID) return;
-      const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-      fetch(endpoint, {
+      if (!NOTIFY_WEBHOOK_URL) {
+        console.warn('Укажите NOTIFY_WEBHOOK_URL (адрес вашего Cloudflare Worker) для отправки заявок.');
+        return;
+      }
+      fetch(NOTIFY_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_ADMIN_CHAT_ID,
-          text: htmlText,
-          parse_mode: 'HTML'
-        })
+        body: JSON.stringify({ text: htmlText })
       }).catch(err => {
-        console.warn('Telegram Bot API notification error:', err);
+        console.warn('Webhook notification error:', err);
       });
     }
 
@@ -2082,7 +1907,7 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         box.classList.add('hidden');
-      }, 4500);
+      }, 5000);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
